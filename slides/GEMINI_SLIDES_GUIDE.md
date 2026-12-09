@@ -252,7 +252,7 @@ Use the exact 16-slide outline and speaker notes below:
   4. Complete Part 3 Live Writing Lab (40 pts): Email Makeover + Academic Paragraph with APA 7th.
   5. Submit for instant rubric feedback and live class dashboard results!
 - **Speaker Notes:**
-  - Switch projector tab to `<your-vercel-url>/dashboard` so students can scan the live QR code immediately.
+  - Switch projector tab to `https://formal-academic-writing.vercel.app/dashboard` so students can scan the live QR code immediately.
   - Mention that names can be hidden on the projector during debrief.
   - Walk around while students work (~8 minutes) and watch submissions stream onto `/dashboard`.
 

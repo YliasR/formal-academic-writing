@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import PptxGenJS from "pptxgenjs";
+import QRCode from "qrcode";
 
 const COLORS = {
   paper: "FAF9F6",
@@ -1390,26 +1391,25 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
     color: "FCD34D",
     charSpacing: 1.5,
   });
+  const qrDataUrl = await QRCode.toDataURL(
+    "https://formal-academic-writing.vercel.app/?session=CLASS1",
+    { width: 480, margin: 1, color: { dark: "#0F172A", light: "#FFFFFF" } }
+  );
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 8.65,
-    y: 2.55,
-    w: 2.98,
-    h: 2.45,
+    x: 8.84,
+    y: 2.5,
+    w: 2.6,
+    h: 2.6,
     fill: { color: COLORS.white },
     line: { color: COLORS.white, width: 1 },
-    rectRadius: 0.12,
+    rectRadius: 0.14,
   });
-  s.addText("Switch to /dashboard tab\nfor the live auto-generated\nQR Code & Join URL", {
-    x: 8.75,
-    y: 3.15,
-    w: 2.78,
-    h: 1.25,
-    align: "center",
-    valign: "middle",
-    fontFace: FONT_BODY,
-    fontSize: 13,
-    bold: true,
-    color: COLORS.slateDark,
+  s.addImage({
+    data: qrDataUrl,
+    x: 8.99,
+    y: 2.65,
+    w: 2.3,
+    h: 2.3,
   });
   s.addText("Session Code: CLASS1", {
     x: 7.95,
@@ -1422,15 +1422,16 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
     bold: true,
     color: COLORS.white,
   });
-  s.addText("Replace with your deployed Vercel URL before class", {
+  s.addText("formal-academic-writing.vercel.app", {
     x: 7.95,
     y: 5.82,
     w: 4.38,
     h: 0.4,
     align: "center",
-    fontFace: FONT_BODY,
-    fontSize: 11,
-    color: "94A3B8",
+    fontFace: "Consolas",
+    fontSize: 12,
+    bold: true,
+    color: "93C5FD",
   });
 
   s.addNotes(
