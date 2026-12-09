@@ -7,10 +7,10 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Clock,
   GraduationCap,
   LayoutDashboard,
   Mail,
-  PenLine,
   Sparkles,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -74,7 +74,7 @@ function JoinFormCard() {
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Join the Workshop</h2>
           <p className="text-sm text-slate-500">
-            Takes ~8 minutes · Instant auto-scoring &amp; live class results
+            2 live rounds · Instant auto-scoring &amp; class dashboard
           </p>
         </div>
         <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">
@@ -133,9 +133,9 @@ function JoinFormCard() {
 
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-800 cursor-pointer"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-800"
         >
-          <span>Start Interactive Challenge</span>
+          <span>Enter 2-Round Workshop</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -153,7 +153,7 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3.5 py-1 text-xs font-semibold text-indigo-900">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Classroom Presentation &amp; Live Writing Lab</span>
+              <span>90-Minute Interactive Lecture &amp; Live Writing Lab</span>
             </div>
 
             <h1 className="font-editorial text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
@@ -163,55 +163,63 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-              Put today&apos;s presentation into practice. Complete 12 scenario
-              questions and 2 auto-scored writing makeovers covering all 30 core
-              terminologies—then compare live results with the class.
+              Built for a full 1.5-hour interactive session with{" "}
+              <strong>Ylias &amp; Wout</strong>. Complete{" "}
+              <strong>Round 1 (Formal)</strong> right after Part 1, then return
+              for <strong>Round 2 (Academic &amp; APA 7th)</strong> after the
+              break—every submission auto-scores live on the class dashboard.
             </p>
 
-            {/* 3 Part Preview Cards */}
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[var(--border-soft)] bg-white p-4">
+            {/* 2 Round Preview Cards */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-indigo-200 bg-white p-5">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
                     <Mail className="h-4 w-4" />
                   </span>
-                  <span className="text-xs font-semibold text-indigo-700">30 pts</span>
+                  <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+                    Round 1 · 50 pts
+                  </span>
                 </div>
-                <h3 className="text-sm font-semibold text-slate-900">Formal Quiz</h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                  6 questions on subject lines, salutations, active voice, tact &amp; calls to action.
-                </p>
+                <h3 className="text-sm font-semibold text-slate-900">
+                  Formal Writing Lab (~10 min)
+                </h3>
+                <ul className="mt-2 space-y-1 text-xs text-slate-500">
+                  <li>• 8 Formal Communication scenarios (24 pts)</li>
+                  <li>• Task A: Formal Email Makeover (16 pts)</li>
+                  <li>• Task B: Tactful Team Message (10 pts)</li>
+                </ul>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-soft)] bg-white p-4">
+              <div className="rounded-xl border border-teal-200 bg-white p-5">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
                     <GraduationCap className="h-4 w-4" />
                   </span>
-                  <span className="text-xs font-semibold text-teal-700">30 pts</span>
-                </div>
-                <h3 className="text-sm font-semibold text-slate-900">Academic Quiz</h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                  6 questions on thesis statements, plagiarism, critical analysis &amp; APA 7th.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[var(--border-soft)] bg-white p-4">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
-                    <PenLine className="h-4 w-4" />
+                  <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-700">
+                    Round 2 · 50 pts
                   </span>
-                  <span className="text-xs font-semibold text-amber-700">40 pts</span>
                 </div>
-                <h3 className="text-sm font-semibold text-slate-900">Writing Lab</h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                  Rewrite a messy email &amp; upgrade a casual draft with APA citation—auto-scored live.
-                </p>
+                <h3 className="text-sm font-semibold text-slate-900">
+                  Academic &amp; APA Lab (~10 min)
+                </h3>
+                <ul className="mt-2 space-y-1 text-xs text-slate-500">
+                  <li>• 8 Research, Analysis &amp; APA questions (24 pts)</li>
+                  <li>• Task C: Academic Paragraph + In-Text APA (16 pts)</li>
+                  <li>• Task D: APA 7th Reference List Entry (10 pts)</li>
+                </ul>
               </div>
             </div>
 
+            <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
+              <Clock className="h-3.5 w-3.5 text-amber-600" />
+              <span>
+                Your browser saves drafts automatically between Round 1 and Round 2.
+              </span>
+            </div>
+
             {/* Quick links for presenters / study guide */}
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-sm">
+            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm">
               <Link
                 href="/dashboard"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-900"
@@ -242,7 +250,7 @@ export default function HomePage() {
             <div className="mt-4 flex items-center gap-2 px-1 text-xs text-slate-500">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-600" />
               <span>
-                You can edit and resubmit after seeing your rubric feedback to improve your score.
+                Submit Round 1 and Round 2 independently—your scores combine automatically into one total out of 100.
               </span>
             </div>
           </div>

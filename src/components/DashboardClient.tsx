@@ -16,13 +16,21 @@ import {
   Play,
   QrCode,
   RefreshCw,
+  RotateCcw,
   Sparkles,
+  Timer,
   Trash2,
   Trophy,
   Users,
   XCircle,
 } from "lucide-react";
-import { DashboardSummary } from "@/lib/types";
+import { DashboardSummary, WritingTaskId } from "@/lib/types";
+
+function formatClock(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 
 export function DashboardClient() {
   const searchParams = useSearchParams();
@@ -41,6 +49,32 @@ export function DashboardClient() {
   const [copied, setCopied] = useState(false);
   const [busyAction, setBusyAction] = useState(false);
   const [selectedSampleIdx, setSelectedSampleIdx] = useState(0);
+  const [spotlightRound, setSpotlightRound] = useState<"round1" | "round2">("round1");
+
+  // Built-in Classroom Countdown Timer (10:00 Lab / 5:00 Break / 3:00 Debrief)
+  const [timerSeconds, setTimerSeconds] = useState(600);
+  const [timerPreset, setTimerPreset] = useState(600);
+  const [timerRunning, setTimerRunning] = useState(false);
+
+  useEffect(() => {
+    if (!timerRunning) return;
+    const id = setInterval(() => {
+      setTimerSeconds((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [timerRunning]);
+
+  function applyTimerPreset(secs: number) {
+    setTimerRunning(false);
+    setTimerPreset(secs);
+    setTimerSeconds(secs);
+  }
 
   const fetchDashboard = useCallback(
     async (silent = false) => {
@@ -159,10 +193,9 @@ export function DashboardClient() {
   }
 
   const hardestQuestions = useMemo(() => {
-    if (!summary || summary.participantCount === 0) return [];
-    return [...summary.questionStats]
-      .sort((a, b) => a.accuracyPct - b.accuracyPct)
-      .slice(0, 3);
+    if (!summary) return [];
+    const attempted = summary.questionStats.filter((q) => q.totalAttempts > 0);
+    return [...attempted].sort((a, b) => a.accuracyPct - b.accuracyPct).slice(0, 3);
   }, [summary]);
 
   const maxBucketCount = useMemo(() => {
@@ -172,10 +205,17 @@ export function DashboardClient() {
 
   const activeSample = summary?.writingSamples[selectedSampleIdx] || null;
 
+  const rubricGroups: { id: WritingTaskId; title: string; accent: string }[] = [
+    { id: "email", title: "Round 1 · Task A (Formal Email · 16 pts)", accent: "bg-indigo-600" },
+    { id: "tact", title: "Round 1 · Task B (Tactful Message · 10 pts)", accent: "bg-amber-600" },
+    { id: "academic", title: "Round 2 · Task C (Academic Paragraph · 16 pts)", accent: "bg-teal-600" },
+    { id: "apaRef", title: "Round 2 · Task D (APA 7th Reference · 10 pts)", accent: "bg-emerald-600" },
+  ];
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       {/* Presenter Control Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-editorial text-3xl font-semibold text-slate-900">
@@ -197,7 +237,7 @@ export function DashboardClient() {
             )}
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            Project this screen for class debriefs · Auto-refreshes every 3 seconds
+            90-minute 2-round projector console · Auto-refreshes every 3 seconds
           </p>
         </div>
 
@@ -220,7 +260,7 @@ export function DashboardClient() {
               onChange={(e) => setSessionInput(e.target.value.toUpperCase())}
               maxLength={20}
               aria-label="Session code"
-              className="font-code w-28 px-3 py-1.5 text-xs font-semibold uppercase text-slate-900 focus:outline-none"
+              className="font-code w-24 px-3 py-1.5 text-xs font-semibold uppercase text-slate-900 focus:outline-none"
             />
             <button
               type="submit"
@@ -281,7 +321,7 @@ export function DashboardClient() {
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100 disabled:opacity-50"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Load Demo Class</span>
+            <span>Load Demo</span>
           </button>
 
           <button
@@ -296,17 +336,80 @@ export function DashboardClient() {
         </div>
       </div>
 
+      {/* Classroom Activity Countdown Timer Bar */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-soft)] bg-white px-5 py-3 shadow-2xs">
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+            <Timer className="h-5 w-5" />
+          </span>
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Classroom Timer (Projector)
+            </div>
+            <div
+              className={`font-code text-2xl font-bold leading-none ${
+                timerSeconds === 0
+                  ? "text-rose-600"
+                  : timerSeconds <= 60 && timerRunning
+                    ? "text-amber-600"
+                    : "text-slate-900"
+              }`}
+            >
+              {formatClock(timerSeconds)}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { label: "10m Lab", secs: 600 },
+            { label: "5m Break", secs: 300 },
+            { label: "3m Debrief", secs: 180 },
+          ].map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => applyTimerPreset(p.secs)}
+              className={`cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                timerPreset === p.secs
+                  ? "bg-slate-900 text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setTimerRunning((v) => !v)}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition ${
+              timerRunning
+                ? "bg-amber-600 hover:bg-amber-700"
+                : "bg-emerald-600 hover:bg-emerald-700"
+            }`}
+          >
+            {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            <span>{timerRunning ? "Pause" : "Start"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTimerRunning(false);
+              setTimerSeconds(timerPreset);
+            }}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
       {/* Warning if running without Redis */}
       {summary?.storageMode === "memory" && (
         <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
           <div>
-            <strong>In-memory mode active:</strong> Great for local testing! Before
-            presenting live on Vercel, attach{" "}
-            <strong>Upstash Redis</strong> from the Vercel Marketplace (sets{" "}
-            <code className="font-code">UPSTASH_REDIS_REST_URL</code> &amp;{" "}
-            <code className="font-code">UPSTASH_REDIS_REST_TOKEN</code>) so all
-            classmates&apos; submissions sync reliably across serverless instances.
+            <strong>In-memory mode active:</strong> Great for local testing! On Vercel, connect Upstash Redis so all classmates&apos; submissions sync live.
           </div>
         </div>
       )}
@@ -325,21 +428,25 @@ export function DashboardClient() {
               Scan or Open Link to Participate
             </span>
             <h2 className="font-editorial mt-3 text-2xl font-semibold sm:text-3xl">
-              Join the Formal &amp; Academic Writing Challenge
+              Join the Formal &amp; Academic Writing Workshop
             </h2>
             <p className="mt-2 text-sm text-slate-300">
-              Complete the 12 scenario questions + 2 auto-scored writing tasks. Your live results will appear here as soon as you hit submit.
+              Round 1 (Formal · 50 pts) after Part 1 → Round 2 (Academic &amp; APA 7th · 50 pts) after Part 2. Live results update here automatically.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <div className="font-code flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm text-white">
-                <span className="truncate max-w-xs sm:max-w-md">{joinUrl || "..."}</span>
+                <span className="max-w-xs truncate sm:max-w-md">{joinUrl || "..."}</span>
                 <button
                   type="button"
                   onClick={handleCopyLink}
                   className="ml-1 inline-flex cursor-pointer items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-medium hover:bg-white/25"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-300" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
                   <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
@@ -369,14 +476,15 @@ export function DashboardClient() {
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-            <span>Submissions Received</span>
+            <span>Participants</span>
             <Users className="h-4 w-4 text-slate-400" />
           </div>
           <div className="mt-2 text-3xl font-bold text-slate-900">
             {summary?.participantCount ?? 0}
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            Session <span className="font-code font-semibold">{sessionCode}</span>
+            Round 1: <strong>{summary?.round1Count ?? 0}</strong> · Round 2:{" "}
+            <strong>{summary?.round2Count ?? 0}</strong>
           </div>
         </div>
 
@@ -398,7 +506,7 @@ export function DashboardClient() {
 
         <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-5">
           <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-            <span>Formal vs. Academic Avg</span>
+            <span>Round 1 vs. Round 2 Avg</span>
             <BarChart3 className="h-4 w-4 text-indigo-600" />
           </div>
           <div className="mt-2 flex items-baseline gap-4">
@@ -416,7 +524,7 @@ export function DashboardClient() {
             </div>
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            Combined quiz + writing lab per track
+            Calculated per completed round
           </div>
         </div>
 
@@ -429,7 +537,7 @@ export function DashboardClient() {
             {summary?.averageWritingPct ?? 0}%
           </div>
           <div className="mt-1 text-xs text-slate-500">
-            Across Email Rewrite &amp; APA Paragraph
+            Across 4 auto-scored writing tasks
           </div>
         </div>
       </div>
@@ -442,21 +550,20 @@ export function DashboardClient() {
             Waiting for student submissions...
           </h3>
           <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">
-            Have classmates scan the QR code above and submit their work, or click{" "}
-            <strong>Load Demo Class</strong> in the top toolbar to preview all charts before your presentation.
+            Start the 10-minute timer above when launching Round 1 or Round 2, or click{" "}
+            <strong>Load Demo</strong> in the toolbar to preview all charts before class.
           </p>
         </div>
       ) : summary ? (
         <div className="space-y-6">
-          {/* Row 1: Score Distribution + Hardest Questions Discussion Guide */}
+          {/* Row 1: Score Distribution + Q1–Q16 Heatmap */}
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Score Distribution */}
-            <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-6 lg:col-span-5">
+            <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-6 lg:col-span-4">
               <h2 className="text-base font-semibold text-slate-900">
                 Score Distribution
               </h2>
               <p className="mt-0.5 text-xs text-slate-500">
-                Class spread across performance bands (out of 100 pts)
+                Combined performance bands (out of 100 pts)
               </p>
 
               <div className="mt-6 space-y-4">
@@ -475,9 +582,7 @@ export function DashboardClient() {
                           {b.label}{" "}
                           <span className="font-code text-slate-400">({b.range})</span>
                         </span>
-                        <span className="font-semibold text-slate-900">
-                          {b.count} {b.count === 1 ? "student" : "students"}
-                        </span>
+                        <span className="font-semibold text-slate-900">{b.count}</span>
                       </div>
                       <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
@@ -490,7 +595,6 @@ export function DashboardClient() {
                 })}
               </div>
 
-              {/* Debrief Talking Points */}
               {hardestQuestions.length > 0 && (
                 <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50/70 p-4">
                   <div className="text-xs font-bold uppercase tracking-wider text-amber-800">
@@ -498,10 +602,13 @@ export function DashboardClient() {
                   </div>
                   <ul className="mt-2 space-y-1.5 text-xs text-amber-950">
                     {hardestQuestions.map((hq) => (
-                      <li key={hq.questionId} className="flex items-center justify-between gap-2">
+                      <li
+                        key={hq.questionId}
+                        className="flex items-center justify-between gap-2"
+                      >
                         <span className="truncate font-medium">{hq.shortTitle}</span>
                         <span className="font-code shrink-0 rounded-full bg-amber-200/80 px-2 py-0.5 font-bold">
-                          {hq.accuracyPct}% right
+                          {hq.accuracyPct}%
                         </span>
                       </li>
                     ))}
@@ -510,47 +617,45 @@ export function DashboardClient() {
               )}
             </div>
 
-            {/* Question Accuracy Heatmap */}
-            <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-6 lg:col-span-7">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-base font-semibold text-slate-900">
-                    Quiz Accuracy by Question (Q1–Q12)
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Spot misconceptions instantly across Formal (Q1–Q6) &amp; Academic (Q7–Q12)
-                  </p>
-                </div>
-              </div>
+            {/* 16-Question Accuracy Heatmap */}
+            <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-6 lg:col-span-8">
+              <h2 className="text-base font-semibold text-slate-900">
+                Quiz Accuracy by Question (Round 1: Q1–Q8 · Round 2: Q9–Q16)
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Spot class misconceptions instantly during both live debriefs
+              </p>
 
-              <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 {summary.questionStats.map((q) => {
                   const barColor =
-                    q.accuracyPct >= 75
-                      ? "bg-emerald-500"
-                      : q.accuracyPct >= 50
-                        ? "bg-amber-500"
-                        : "bg-rose-500";
+                    q.totalAttempts === 0
+                      ? "bg-slate-300"
+                      : q.accuracyPct >= 75
+                        ? "bg-emerald-500"
+                        : q.accuracyPct >= 50
+                          ? "bg-amber-500"
+                          : "bg-rose-500";
                   return (
                     <div
                       key={q.questionId}
-                      className="rounded-xl border border-slate-200 bg-slate-50/60 p-3"
+                      className="rounded-xl border border-slate-200 bg-slate-50/60 p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <span className="truncate font-semibold text-slate-800">
                           {q.shortTitle}
                         </span>
                         <span className="font-code shrink-0 font-bold text-slate-900">
-                          {q.accuracyPct}%
+                          {q.totalAttempts === 0 ? "—" : `${q.accuracyPct}%`}
                         </span>
                       </div>
-                      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${barColor}`}
-                          style={{ width: `${q.accuracyPct}%` }}
+                          style={{ width: `${q.totalAttempts === 0 ? 0 : q.accuracyPct}%` }}
                         />
                       </div>
-                      <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+                      <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500">
                         <span className="truncate">{q.topicTags[0]}</span>
                         <span>
                           {q.correctCount}/{q.totalAttempts}
@@ -563,59 +668,65 @@ export function DashboardClient() {
             </div>
           </div>
 
-          {/* Row 2: Writing Lab Rubric Class Breakdown */}
+          {/* Row 2: All 4 Writing Lab Rubric Breakdowns */}
           <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-6">
             <h2 className="text-base font-semibold text-slate-900">
-              Writing Lab Rubric Pass Rates
+              Writing Lab Rubric Pass Rates (4 Tasks)
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              Percentage of students who nailed each formal email and academic APA criterion
+              Class mastery per rubric criterion across Round 1 (Formal) and Round 2 (Academic &amp; APA 7th)
             </p>
 
             <div className="mt-5 grid gap-6 md:grid-cols-2">
-              {(
-                [
-                  { id: "email", title: "Task A · Formal Email Makeover", accent: "bg-indigo-600" },
-                  { id: "academic", title: "Task B · Academic Paragraph & APA 7th", accent: "bg-teal-600" },
-                ] as const
-              ).map((group) => (
-                <div key={group.id} className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    {group.title}
-                  </h3>
-                  {summary.criterionStats
-                    .filter((c) => c.taskId === group.id)
-                    .map((c) => (
-                      <div key={c.criterionId}>
-                        <div className="mb-1 flex items-center justify-between text-xs">
-                          <span className="font-medium text-slate-800">{c.label}</span>
-                          <span className="font-code text-slate-600">
-                            <strong>{c.passRatePct}%</strong> passed ({c.avgPoints}/{c.maxPoints} avg)
-                          </span>
+              {rubricGroups.map((group) => {
+                const items = summary.criterionStats.filter(
+                  (c) => c.taskId === group.id
+                );
+                return (
+                  <div
+                    key={group.id}
+                    className="space-y-3 rounded-xl border border-slate-100 bg-slate-50/50 p-4"
+                  >
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                      {group.title}
+                    </h3>
+                    {items.length === 0 ? (
+                      <p className="text-xs text-slate-400">
+                        No submissions for this round yet.
+                      </p>
+                    ) : (
+                      items.map((c) => (
+                        <div key={c.criterionId}>
+                          <div className="mb-1 flex items-center justify-between text-xs">
+                            <span className="font-medium text-slate-800">{c.label}</span>
+                            <span className="font-code text-slate-600">
+                              <strong>{c.passRatePct}%</strong> ({c.avgPoints}/{c.maxPoints})
+                            </span>
+                          </div>
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                            <div
+                              className={`h-full rounded-full transition-all duration-500 ${group.accent}`}
+                              style={{ width: `${c.passRatePct}%` }}
+                            />
+                          </div>
                         </div>
-                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-                          <div
-                            className={`h-full rounded-full transition-all duration-500 ${group.accent}`}
-                            style={{ width: `${c.passRatePct}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                </div>
-              ))}
+                      ))
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          {/* Row 3: Leaderboard + Anonymous Writing Spotlight */}
+          {/* Row 3: Leaderboard + 2-Round Writing Spotlight */}
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Leaderboard */}
             <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-6 lg:col-span-5">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-semibold text-slate-900">
                   Class Leaderboard
                 </h2>
                 <span className="text-xs text-slate-500">
-                  {anonymize ? "Anonymized for projector" : "Sorted by score"}
+                  {anonymize ? "Anonymized" : "Sorted by total"}
                 </span>
               </div>
 
@@ -625,25 +736,23 @@ export function DashboardClient() {
                     <tr className="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
                       <th className="py-2 pr-2">#</th>
                       <th className="py-2 pr-2">Student</th>
-                      <th className="py-2 pr-2 text-right">Quiz</th>
-                      <th className="py-2 pr-2 text-right">Writing</th>
+                      <th className="py-2 pr-2 text-right">R1 Formal</th>
+                      <th className="py-2 pr-2 text-right">R2 Acad</th>
                       <th className="py-2 text-right">Total</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {summary.leaderboard.map((row, idx) => (
                       <tr key={row.studentId} className="hover:bg-slate-50">
-                        <td className="py-2.5 pr-2 font-bold text-slate-400">
-                          {idx + 1}
-                        </td>
+                        <td className="py-2.5 pr-2 font-bold text-slate-400">{idx + 1}</td>
                         <td className="py-2.5 pr-2 font-medium text-slate-900">
                           {anonymize ? `Student #${idx + 1}` : row.studentName}
                         </td>
-                        <td className="font-code py-2.5 pr-2 text-right text-slate-600">
-                          {row.formalQuizScore + row.academicQuizScore}/60
+                        <td className="font-code py-2.5 pr-2 text-right text-indigo-700">
+                          {row.round1Done ? `${row.formalTotal}/50` : "—"}
                         </td>
-                        <td className="font-code py-2.5 pr-2 text-right text-slate-600">
-                          {row.emailPoints + row.academicPoints}/40
+                        <td className="font-code py-2.5 pr-2 text-right text-teal-700">
+                          {row.round2Done ? `${row.academicTotal}/50` : "—"}
                         </td>
                         <td className="font-code py-2.5 text-right font-bold text-slate-900">
                           {row.totalScore}
@@ -655,7 +764,7 @@ export function DashboardClient() {
               </div>
             </div>
 
-            {/* Live Writing Spotlight for Class Review */}
+            {/* Live Writing Spotlight */}
             <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-6 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -663,39 +772,62 @@ export function DashboardClient() {
                     Writing Lab Spotlight (Class Review)
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Inspect real class submissions side-by-side with their auto-scored rubric checks
+                    Toggle Round 1 (Formal) or Round 2 (Academic) to showcase real class examples
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {summary.writingSamples.slice(0, 6).map((s, idx) => (
-                    <button
-                      key={s.studentId}
-                      type="button"
-                      onClick={() => setSelectedSampleIdx(idx)}
-                      className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                        selectedSampleIdx === idx
-                          ? "bg-slate-900 text-white"
-                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                      }`}
-                    >
-                      {anonymize ? `Sample #${idx + 1}` : s.studentName.split(" ")[0]} (
-                      {s.emailPoints + s.academicPoints}/40)
-                    </button>
-                  ))}
+                <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightRound("round1")}
+                    className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
+                      spotlightRound === "round1"
+                        ? "bg-indigo-700 text-white"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    Round 1 · Formal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightRound("round2")}
+                    className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
+                      spotlightRound === "round2"
+                        ? "bg-teal-700 text-white"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    Round 2 · Academic
+                  </button>
                 </div>
               </div>
 
-              {activeSample && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {summary.writingSamples.slice(0, 6).map((s, idx) => (
+                  <button
+                    key={s.studentId}
+                    type="button"
+                    onClick={() => setSelectedSampleIdx(idx)}
+                    className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      selectedSampleIdx === idx
+                        ? "bg-slate-900 text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    }`}
+                  >
+                    {anonymize ? `Sample #${idx + 1}` : s.studentName.split(" ")[0]}
+                  </button>
+                ))}
+              </div>
+
+              {activeSample && spotlightRound === "round1" && (
                 <div className="mt-4 space-y-4">
-                  {/* Email Sample */}
                   <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-4">
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-indigo-800">
-                        Email Makeover
+                        Task A · Formal Email Makeover
                       </span>
                       <span className="font-code rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-900">
-                        {activeSample.emailPoints}/20 pts
+                        {activeSample.emailPoints}/{activeSample.emailMax} pts
                       </span>
                     </div>
                     <div className="text-xs font-semibold text-slate-800">
@@ -714,25 +846,53 @@ export function DashboardClient() {
                               : "bg-rose-100 text-rose-800"
                           }`}
                         >
-                          {c.passed ? (
-                            <CheckCircle2 className="h-3 w-3" />
-                          ) : (
-                            <XCircle className="h-3 w-3" />
-                          )}
+                          {c.passed ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
                           {c.label}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  {/* Academic Sample */}
+                  <div className="rounded-xl border border-amber-100 bg-amber-50/40 p-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
+                        Task B · Tactful Team Message
+                      </span>
+                      <span className="font-code rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+                        {activeSample.tactPoints}/{activeSample.tactMax} pts
+                      </span>
+                    </div>
+                    <p className="whitespace-pre-line rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-700">
+                      {activeSample.tactMessage || "(no response submitted)"}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {activeSample.tactCriteria.map((c) => (
+                        <span
+                          key={c.id}
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                            c.passed
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-rose-100 text-rose-800"
+                          }`}
+                        >
+                          {c.passed ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
+                          {c.label}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeSample && spotlightRound === "round2" && (
+                <div className="mt-4 space-y-4">
                   <div className="rounded-xl border border-teal-100 bg-teal-50/40 p-4">
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
-                        Academic Paragraph &amp; APA 7th
+                        Task C · Academic Paragraph &amp; APA In-Text
                       </span>
                       <span className="font-code rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-bold text-teal-900">
-                        {activeSample.academicPoints}/20 pts
+                        {activeSample.academicPoints}/{activeSample.academicMax} pts
                       </span>
                     </div>
                     <p className="whitespace-pre-line rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-700">
@@ -748,11 +908,36 @@ export function DashboardClient() {
                               : "bg-rose-100 text-rose-800"
                           }`}
                         >
-                          {c.passed ? (
-                            <CheckCircle2 className="h-3 w-3" />
-                          ) : (
-                            <XCircle className="h-3 w-3" />
-                          )}
+                          {c.passed ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
+                          {c.label}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                        Task D · APA 7th Reference Entry
+                      </span>
+                      <span className="font-code rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
+                        {activeSample.apaRefPoints}/{activeSample.apaRefMax} pts
+                      </span>
+                    </div>
+                    <p className="font-code whitespace-pre-line rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-700">
+                      {activeSample.apaReference || "(no response submitted)"}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {activeSample.apaRefCriteria.map((c) => (
+                        <span
+                          key={c.id}
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                            c.passed
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-rose-100 text-rose-800"
+                          }`}
+                        >
+                          {c.passed ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
                           {c.label}
                         </span>
                       ))}

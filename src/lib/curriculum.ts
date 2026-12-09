@@ -339,7 +339,7 @@ export const REFERENCE_TERMS: ReferenceTerm[] = [
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // =========================================================================
-  // PART 1: FORMAL WRITING (6 Questions × 5 pts = 30 pts)
+  // ROUND 1: FORMAL WRITING (8 Questions × 3 pts = 24 pts)
   // =========================================================================
   {
     id: "q1",
@@ -356,7 +356,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "c",
     explanation:
       "Option C is scannable, specific, and gives the exact course/context without spammy caps or cramming the entire email body into the subject line.",
-    points: 5,
+    points: 3,
   },
   {
     id: "q2",
@@ -377,7 +377,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "b",
     explanation:
       "Option B uses the proper title and surname, states the purpose immediately, and frames the request politely using conditional phrasing ('would be willing').",
-    points: 5,
+    points: 3,
   },
   {
     id: "q3",
@@ -411,7 +411,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "a",
     explanation:
       "Option A cuts 'due to the fact that' -> 'because', switches to crisp active voice, takes clear accountability, and halves the word count while staying formal.",
-    points: 5,
+    points: 3,
   },
   {
     id: "q4",
@@ -434,12 +434,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "c",
     explanation:
       "Multiple updates should be scannable (short paragraphs or bullets), and 'whenever you have a chance' leaves the client unsure what decision is needed and by when.",
-    points: 5,
+    points: 3,
   },
   {
     id: "q5",
     track: "formal",
-    topicTags: ["Handling Sensitive Topics with Tact", "Responding Promptly"],
+    topicTags: ["Handling Sensitive Topics with Tact", "Professional Tone"],
     prompt:
       "A teammate missed two deadlines in a row, delaying your group deliverable. Which message handles this sensitive issue with the most tact?",
     options: [
@@ -448,10 +448,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
         label:
           "You've let the team down twice now. If you don't finish your part tonight, we're emailing the lecturer.",
       },
-      {
-        id: "b",
-        label: "Just ignore it and secretly redo their work yourself.",
-      },
+      { id: "b", label: "Just ignore it and secretly redo their work yourself." },
       {
         id: "c",
         label:
@@ -465,12 +462,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "c",
     explanation:
       "Tactful communication states the objective impact ('submission is in 48 hours'), avoids personal blame, asks about blockers, and proposes a concrete solution.",
-    points: 5,
+    points: 3,
   },
   {
     id: "q6",
     track: "formal",
-    topicTags: ["Use of Formal Language", "Grammar and Spelling", "Email Signature"],
+    topicTags: ["Use of Formal Language", "Grammar and Spelling"],
     prompt:
       "Which sentence is completely free of formal-language, grammar, and professionalism issues?",
     options: [
@@ -489,29 +486,76 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
         label:
           "Me and my partner wont be there tomorrow, pls send the slides asap. — Sent from my iPhone",
       },
-      {
-        id: "d",
-        label:
-          "Your gonna need to excuse me tomorrow since its an exam conflict.",
-      },
+      { id: "d", label: "Your gonna need to excuse me tomorrow since its an exam conflict." },
     ],
     correctOptionId: "b",
     explanation:
       "Option B avoids contractions/slang, uses accurate grammar and punctuation, maintains a formal register, and includes a polite, specific request.",
-    points: 5,
+    points: 3,
+  },
+  {
+    id: "q7",
+    track: "formal",
+    topicTags: ["Responding Promptly and Appropriately"],
+    prompt:
+      "Your internship supervisor emails asking for a full security audit log, but compiling it will take you two days. What is the best formal response?",
+    options: [
+      {
+        id: "a",
+        label: "Wait two days and reply only once the entire audit report is finished.",
+      },
+      {
+        id: "b",
+        label:
+          "Send a brief holding reply within a few hours acknowledging the request and giving a concrete delivery time (e.g., Thursday at 15:00).",
+      },
+      { id: "c", label: "Reply 'k on it' from your phone." },
+      { id: "d", label: "Forward the email to a colleague without telling your supervisor." },
+    ],
+    correctOptionId: "b",
+    explanation:
+      "A 2-sentence holding reply within 24 hours shows reliability, sets clear expectations, and eliminates uncertainty while you complete the work.",
+    points: 3,
+  },
+  {
+    id: "q8",
+    track: "formal",
+    topicTags: ["Email Signature", "Purpose Statement"],
+    prompt:
+      "Which email signature gives a lecturer or recruiter the right identifying context without unnecessary clutter?",
+    options: [
+      { id: "a", label: "Cheers, Y. — Sent from my iPhone" },
+      {
+        id: "b",
+        label:
+          "Kind regards, | Wout De Smet | 2ITF Cloud & Cybersecurity — Student ID: r0912345",
+      },
+      {
+        id: "c",
+        label: "Thx!! (with a 6-line inspirational quote and 3 animated GIFs)",
+      },
+      { id: "d", label: "No closing or name—my email address already has my nickname in it." },
+    ],
+    correctOptionId: "b",
+    explanation:
+      "A strong student/professional signature pairs a formal closing with your full name and identifying context (class group, role, or student ID).",
+    points: 3,
   },
 
   // =========================================================================
-  // PART 2: ACADEMIC WRITING (6 Questions × 5 pts = 30 pts)
+  // ROUND 2: ACADEMIC WRITING (8 Questions × 3 pts = 24 pts)
   // =========================================================================
   {
-    id: "q7",
+    id: "q9",
     track: "academic",
-    topicTags: ["Thesis Statement", "Research Question / Hypothesis"],
+    topicTags: ["Thesis Statement"],
     prompt:
       "Which of the following is a strong, arguable academic thesis statement?",
     options: [
-      { id: "a", label: "In this paper, I will discuss password managers and multi-factor authentication." },
+      {
+        id: "a",
+        label: "In this paper, I will discuss password managers and multi-factor authentication.",
+      },
       { id: "b", label: "Cybersecurity is very important for companies in 2026." },
       {
         id: "c",
@@ -523,10 +567,31 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "c",
     explanation:
       "A strong thesis makes a specific, debatable claim with a clear stance and reasoning—not merely announcing a topic (A) or stating an undisputed fact (B, D).",
-    points: 5,
+    points: 3,
   },
   {
-    id: "q8",
+    id: "q10",
+    track: "academic",
+    topicTags: ["Research Question / Hypothesis"],
+    prompt:
+      "Which Research Question (RQ) is properly scoped for an empirical bachelor thesis?",
+    options: [
+      { id: "a", label: "Is artificial intelligence good or bad for society?" },
+      { id: "b", label: "Why do hackers exist?" },
+      {
+        id: "c",
+        label:
+          "To what extent does automated SAST scanning in CI/CD pipelines reduce high-severity OWASP vulnerabilities in undergraduate web projects?",
+      },
+      { id: "d", label: "What is Docker?" },
+    ],
+    correctOptionId: "c",
+    explanation:
+      "Option C is specific, measurable, open-ended ('To what extent...'), and scoped to a clear technology, metric, and population—unlike overly broad (A/B) or factual lookup (D) questions.",
+    points: 3,
+  },
+  {
+    id: "q11",
     track: "academic",
     topicTags: ["Literature Review", "Structure (Intro, Body, Conclusion)"],
     prompt:
@@ -534,23 +599,27 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: [
       {
         id: "a",
-        label: "To list one isolated summary paragraph for every article you found on Google Scholar.",
+        label:
+          "To list one isolated summary paragraph for every article you found on Google Scholar.",
       },
       {
         id: "b",
         label:
           "To synthesize existing studies by theme, evaluate debates/methods, and establish the research gap your paper addresses.",
       },
-      { id: "c", label: "To include as many direct block quotes as possible to reach the word count." },
+      {
+        id: "c",
+        label: "To include as many direct block quotes as possible to reach the word count.",
+      },
       { id: "d", label: "To present your own newly collected survey results." },
     ],
     correctOptionId: "b",
     explanation:
       "A literature review synthesizes and connects prior research to show what is known, where studies disagree, and what gap motivates your own research question.",
-    points: 5,
+    points: 3,
   },
   {
-    id: "q9",
+    id: "q12",
     track: "academic",
     topicTags: ["Paraphrasing vs. Quoting", "Avoiding Plagiarism"],
     prompt:
@@ -580,14 +649,14 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "c",
     explanation:
       "Option A omits the citation; B copies verbatim without quotation marks; D is patchwriting (same sentence skeleton with synonym swaps). Only C restructures the idea in original phrasing AND cites the source.",
-    points: 5,
+    points: 3,
   },
   {
-    id: "q10",
+    id: "q13",
     track: "academic",
     topicTags: ["Logical Flow & Coherence", "Transition Sentences", "Formal Academic Tone"],
     prompt:
-      "Paragraph 1 explains that cloud serverless functions reduce idle hosting costs. Paragraph 2 introduces cold-start latency issues. Which transition sentence creates the best academic coherence?",
+      "Paragraph 1 explains that serverless functions reduce idle hosting costs. Paragraph 2 introduces cold-start latency issues. Which transition sentence creates the best academic coherence?",
     options: [
       { id: "a", label: "Now let's talk about cold starts, which are super annoying." },
       {
@@ -601,12 +670,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOptionId: "b",
     explanation:
       "Option B uses 'given-before-new' flow: it bridges back to the prior paragraph ('Despite these cost efficiencies') and introduces the contrasting focus in a formal academic register.",
-    points: 5,
+    points: 3,
   },
   {
-    id: "q11",
+    id: "q14",
     track: "academic",
-    topicTags: ["Critical Analysis vs. Summary", "Argument Development", "Conclusion & Implications"],
+    topicTags: ["Critical Analysis vs. Summary", "Argument Development"],
     prompt:
       "Which sentence demonstrates CRITICAL ANALYSIS rather than mere summary?",
     options: [
@@ -623,18 +692,15 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
         label:
           "Although Kowalski (2024) reports a 60% click rate, the small sample of 15 first-year students limits generalizability to experienced IT staff.",
       },
-      {
-        id: "d",
-        label: "Kowalski (2024) wrote a very interesting paper about phishing.",
-      },
+      { id: "d", label: "Kowalski (2024) wrote a very interesting paper about phishing." },
     ],
     correctOptionId: "c",
     explanation:
       "Options A and B only summarize what happened, and D is subjective filler. Option C critically evaluates the methodology (sample size & population) and its impact on the claim.",
-    points: 5,
+    points: 3,
   },
   {
-    id: "q12",
+    id: "q15",
     track: "academic",
     topicTags: ["Proper APA Referencing", "Data Presentation (Tables & Graphs)"],
     prompt:
@@ -645,26 +711,43 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
         label:
           "As shown in Figure 1, phishing click rates dropped by 41% after quarterly drills (Janssens & Vermeulen, 2024).",
       },
-      {
-        id: "b",
-        label:
-          "See the graph below (Janssens and Vermeulen, 2024, Journal of InfoSec).",
-      },
-      {
-        id: "c",
-        label:
-          "Click rates dropped 41% according to (Pieter Janssens, 2024).",
-      },
-      {
-        id: "d",
-        label:
-          "Figure 1 shows the results (https://journal-infosec.org/article/123).",
-      },
+      { id: "b", label: "See the graph below (Janssens and Vermeulen, 2024, Journal of InfoSec)." },
+      { id: "c", label: "Click rates dropped 41% according to (Pieter Janssens, 2024)." },
+      { id: "d", label: "Figure 1 shows the results (https://journal-infosec.org/article/123)." },
     ],
     correctOptionId: "a",
     explanation:
       "In APA 7th parenthetical citations, use surnames only with '&' and year: (Janssens & Vermeulen, 2024)—never first names, journal titles, or raw URLs. It also interprets Figure 1 directly in the text.",
-    points: 5,
+    points: 3,
+  },
+  {
+    id: "q16",
+    track: "academic",
+    topicTags: ["Conclusion & Implications", "Structure (Intro, Body, Conclusion)"],
+    prompt:
+      "Which mistake should you AVOID when writing the Conclusion of an academic paper?",
+    options: [
+      {
+        id: "a",
+        label: "Synthesizing how your findings answer the original research question.",
+      },
+      {
+        id: "b",
+        label: "Acknowledging limitations of your methodology and suggesting future research.",
+      },
+      {
+        id: "c",
+        label: "Introducing brand-new statistics and uncited arguments not discussed in the body.",
+      },
+      {
+        id: "d",
+        label: "Highlighting practical implications for industry practitioners.",
+      },
+    ],
+    correctOptionId: "c",
+    explanation:
+      "A conclusion synthesizes existing findings, notes limitations, and outlines implications—it should never ambush the reader with brand-new data or fresh arguments.",
+    points: 3,
   },
 ];
 
@@ -672,26 +755,41 @@ export const WRITING_PROMPTS = {
   email: {
     id: "email" as const,
     title: "Task A: Formal Email Makeover",
-    maxPoints: 20,
+    maxPoints: 16,
     scenario:
-      "You were ill with the flu for the past two days and cannot finish your Cloud Security report before tomorrow's 23:59 deadline. Rewrite the terrible draft below into a concise, polite, professional email to Prof. Peeters requesting a 3-day extension.",
+      "You were ill with the flu for the past two days and cannot finish your Cloud Security report before tomorrow's 23:59 deadline. Rewrite the draft below into a concise, polite, professional email to Prof. Peeters requesting a 3-day extension.",
     badDraft:
       "yo prof, cant make the deadline tmrw cuz i was super sick lol. can u give me like 3 more days?? thx, sam",
     checklistHints: [
-      "Clear, specific Subject Line (5–12 words, no ALL CAPS/!!!)",
+      "Specific Subject Line (3–14 words, no ALL CAPS / !!!)",
       "Formal salutation (e.g., Dear Prof. Peeters,)",
-      "Zero slang, emojis, or casual contractions (use 'cannot', 'I am')",
-      "Clear purpose + polite/tactful phrasing",
-      "Specific call to action (proposed new date/timeframe) + clean paragraph spacing",
-      "Formal sign-off + your name (e.g., Kind regards, [Your Name])",
+      "Zero slang, text-speak, or casual contractions",
+      "Clear purpose + polite courtesy phrasing",
+      "Specific Call to Action (proposed new date/3 days) + clean paragraph breaks",
+      "Formal closing + your name on its own line",
+    ],
+  },
+  tact: {
+    id: "tact" as const,
+    title: "Task B: Tactful Team Message (Sensitive Topic)",
+    maxPoints: 10,
+    scenario:
+      "Your group project demo is in 48 hours, and your teammate Jordan has missed two agreed deadlines on the API authentication module. Write a short, tactful message (35–110 words) addressing the delay constructively without personal attacks.",
+    badDraft:
+      "Seriously Jordan you ALWAYS drop the ball. Everybody else did their job and now we're gonna fail because you're lazy. Fix the API tonight or we're telling the prof.",
+    checklistHints: [
+      "Neutral, blame-free framing ('I noticed...', 'The API module is still open...')—zero attacks/insults",
+      "State the objective shared impact (demo in 48 hours / submission deadline)",
+      "Ask constructively about blockers or offer a concrete solution (e.g., quick sync / split tasks)",
+      "Professional, calm tone without all-caps yelling or slang",
     ],
   },
   academic: {
     id: "academic" as const,
-    title: "Task B: Academic Paragraph & APA 7th Upgrade",
-    maxPoints: 20,
+    title: "Task C: Academic Paragraph & APA 7th In-Text",
+    maxPoints: 16,
     scenario:
-      "Upgrade the informal opinion paragraph below into a tight 2–4 sentence academic paragraph using the provided source facts. Keep it objective, balanced (critical analysis), and properly cited in APA 7th edition.",
+      "Upgrade the informal opinion draft below into a tight 2–4 sentence academic paragraph using the source fact card. Keep it objective, critically balanced, and properly cited in APA 7th edition.",
     sourceBox: {
       author: "Sarah Vermeer",
       year: "2024",
@@ -702,10 +800,33 @@ export const WRITING_PROMPTS = {
       "I think remote work is obviously awesome for everyone. Everyone knows people get way more stuff done at home, as Sarah says in her cool 2024 paper. So companies should definitely let everyone work from home forever.",
     checklistHints: [
       "Objective academic tone (remove 'I think', 'obviously', 'awesome', 'forever', contractions)",
-      "Integrate the source evidence accurately (14% completion gain & 22% mentoring decline)",
-      "Show critical balance/hedging (e.g., 'However', 'Although', 'suggests', 'indicates')",
+      "Include BOTH figures accurately (14% completion gain & 22% mentoring drop)",
+      "Show critical balance & hedging ('Although', 'However', 'suggests', 'indicates')",
       "Correct APA 7th in-text citation: (Vermeer, 2024) or Vermeer (2024)",
-      "2–4 well-structured, coherent sentences (~40–120 words)",
+      "2–5 clean, coherent sentences (~40–130 words)",
+    ],
+  },
+  apaRef: {
+    id: "apaRef" as const,
+    title: "Task D: Build a Valid APA 7th Reference Entry",
+    maxPoints: 10,
+    scenario:
+      "Convert the raw journal article metadata below into ONE properly formatted APA 7th edition Reference List (bibliography) entry.",
+    rawMetadata: {
+      author: "Pieter Janssens",
+      year: "2024",
+      articleTitle: "Zero-trust adoption in European hospitals",
+      journal: "Journal of Cybersecurity Practice",
+      volume: "8",
+      issue: "2",
+      pages: "112–129",
+      doi: "https://doi.org/10.5555/jcp.2024.082",
+    },
+    checklistHints: [
+      "Author format: Surname, Initial. -> Janssens, P.",
+      "Year in parentheses followed by a period -> (2024).",
+      "Sentence-case article title ending with a period (capitalize first word & proper nouns like European)",
+      "Journal name, volume(issue), pages, and full https://doi.org/... link",
     ],
   },
 };

@@ -1,271 +1,158 @@
-# Formal & Academic Writing — Presentation Blueprint & Gemini Slides Guide
+# Formal & Academic Writing — 90-Minute Lecture Blueprint & Gemini Slides Guide
 
-> **Note:** A ready-to-present PowerPoint deck is already generated at `slides/Formal-and-Academic-Writing-Ylias-Wout.pptx` (compatible with PowerPoint **and** Google Slides — just upload it to Google Drive and open with Google Slides!).
+> **Ready-to-Present Deck:** `slides/Formal-and-Academic-Writing-Ylias-Wout.pptx` (24 widescreen slides with embedded timestamps, speaker notes, live Vercel URL, and scannable QR codes on Slides 12, 22, and 24 — opens directly in PowerPoint **and** Google Slides!).
 >
-> Use **this document** if you want to paste into **Gemini (Google Slides / Gemini Web)** to regenerate, visually restyle, or customize the deck directly in Google Slides.
+> Use **this document** if you want to paste into **Gemini / Google Slides** to restyle or regenerate the 90-minute deck from scratch.
 
 ---
 
-## 1. Exact 50/50 Speaker Split (Ylias & Wout)
+## 1. Exact 90-Minute Run-of-Show & 50/50 Speaker Split
 
-Total runtime: **~25 minutes** (~15 min presentation + ~8 min live website workshop + ~3 min live dashboard debrief).
-Speakers **alternate every slide** so the pacing stays lively and neither presenter talks for more than 2 minutes straight.
+- **Total Lecture Block:** **90.0 minutes (1.5 hours)** — paced with timestamps on every slide so you never run short or rush the ending.
+- **Exact Solo Speaking Balance:** **Ylias = 24.0 min (9 solo slides)** | **Wout = 24.0 min (9 solo slides)** | **Joint / Interactive Labs / Break = 42.0 min (6 slides)**.
+- **Rhythm:** Speakers alternate every slide during both teaching blocks, broken up by **two 15-minute live interactive rounds** + a **5-minute mid-lecture stretch break**.
+- **Canvas Coverage:** **15/15 Formal Writing terms + 15/15 Academic Writing terms = 30/30 (100%)**.
 
-| Slide | Title | Speaker | Time | Canvas Terminologies Covered |
-| :---: | :--- | :---: | :---: | :--- |
-| 1 | Title Slide: Formal & Academic Writing | **Ylias & Wout** | 0:30 | Intro |
-| 2 | Why Strong Writing Matters & Today's Plan | **Ylias** | 1:00 | Roadmap |
-| 3 | Formal vs. Academic Writing at a Glance | **Wout** | 1:30 | Comparison Framework |
-| 4 | First Impressions: Subject, Salutation & Purpose | **Ylias** | 1:30 | Subject Line Clarity, Appropriate Salutations, Purpose Statement |
-| 5 | Sounding Credible: Tone, Register & Courtesy | **Wout** | 1:30 | Professional Tone, Use of Formal Language, Politeness & Courtesy Phrases |
-| 6 | Writing With Impact: Conciseness, Voice & Structure | **Ylias** | 1:30 | Conciseness, Active vs. Passive Voice, Paragraph Structure |
-| 7 | Closing the Loop: CTA, Formatting, Grammar & Signature | **Wout** | 1:30 | Clear Call to Action, Proper Formatting, Grammar & Spelling, Email Signature |
-| 8 | Professional Etiquette: Speed & Tact | **Ylias** | 1:30 | Responding Promptly & Appropriately, Handling Sensitive Topics with Tact |
-| 9 | Formal Email Makeover: Before vs. After | **Wout** | 1:30 | Full Formal Writing Synthesis |
-| 10 | Academic Foundations: Question, Thesis & Structure | **Ylias** | 1:30 | Research Question / Hypothesis, Thesis Statement, Structure (Intro/Body/Conclusion) |
-| 11 | Research Integrity: Literature, Paraphrasing & Plagiarism | **Wout** | 2:00 | Literature Review, Use of Evidence & Citations, Paraphrasing vs. Quoting, Avoiding Plagiarism |
-| 12 | Academic Voice, Coherence & Transition Sentences | **Ylias** | 1:30 | Formal Academic Tone, Logical Flow & Coherence, Transition Sentences |
-| 13 | Thinking Critically: Arguments, Analysis & Data | **Wout** | 2:00 | Argument Development, Critical Analysis vs. Summary, Data Presentation (Tables & Graphs) |
-| 14 | Conclusions, Implications & APA 7th Referencing | **Ylias** | 2:00 | Conclusion & Implications, Proper APA Referencing (In-Text & Bibliography) |
-| 15 | Interactive Class Challenge (Live Website) | **Wout** | 1:00 (+8:00 lab) | Hands-on Application |
-| 16 | Live Class Results & 4 Rules to Remember | **Ylias & Wout** | 3:00 | Debrief + Q&A |
-
-**Balance Check:**
-- **Ylias solo:** 7 slides (**10.5 min**) — Slides 2, 4, 6, 8, 10, 12, 14
-- **Wout solo:** 7 slides (**10.5 min**) — Slides 3, 5, 7, 9, 11, 13, 15
-- **Joint:** 2 slides (**3.5 min**) — Slides 1 & 16
-- **Canvas Coverage:** **15/15 Formal Writing terms + 15/15 Academic Writing terms = 30/30 (100%)**
+| Slide | Clock | Duration | Title | Speaker | Canvas Terminologies / Activity |
+| :---: | :---: | :---: | :--- | :---: | :--- |
+| 1 | 0:00–0:01 | 1.0m | Title: Formal & Academic Writing | **Ylias & Wout** | Welcome |
+| 2 | 0:01–0:03:30 | 2.5m | Icebreaker: Would You Reply to This Email? | **Ylias** | Live class warm-up vote |
+| 3 | 0:03:30–0:05:30 | 2.0m | Today's 90-Minute Lecture & Workshop Plan | **Wout** | Roadmap |
+| 4 | 0:05:30–0:08:00 | 2.5m | Formal vs. Academic Writing at a Glance | **Ylias** | Comparison Framework |
+| 5 | 0:08:00–0:10:30 | 2.5m | The 3-Second Inbox Test: Subject & Purpose | **Wout** | Subject Line Clarity, Purpose Statement |
+| 6 | 0:10:30–0:13:00 | 2.5m | Salutations, Professional Tone & Formal Register | **Ylias** | Appropriate Salutations, Professional Tone, Use of Formal Language |
+| 7 | 0:13:00–0:15:30 | 2.5m | Diplomacy & Clarity: Courtesy Phrases & Voice | **Wout** | Politeness & Courtesy Phrases, Active vs. Passive Voice |
+| 8 | 0:15:30–0:18:00 | 2.5m | Scannable Writing: Conciseness, Paragraphs & Spacing | **Ylias** | Conciseness, Paragraph Structure, Proper Formatting |
+| 9 | 0:18:00–0:20:30 | 2.5m | Closing Strong: Call to Action, Grammar & Signature | **Wout** | Clear Call to Action, Grammar & Spelling, Email Signature |
+| 10 | 0:20:30–0:23:00 | 2.5m | Workplace Etiquette: Prompt Replies & Tact | **Ylias** | Responding Promptly & Appropriately, Handling Sensitive Topics with Tact |
+| 11 | 0:23:00–0:26:00 | 3.0m | Live Makeover: Applying All 15 Formal Rules | **Wout** | Live Before/After Dissection |
+| 12 | 0:26:00–0:41:00 | **15.0m** | **Workshop Round 1: Formal Challenge (50 pts)** | **Ylias & Wout** | **10m live lab (8 Qs + Email + Tact) + 5m `/dashboard` debrief** |
+| 13 | 0:41:00–0:46:00 | **5.0m** | **Mid-Lecture 5-Minute Stretch Break** | **Both** | Reset timer (`5m Break` on `/dashboard`) |
+| 14 | 0:46:00–0:49:00 | 3.0m | Starting Strong: RQ, Hypothesis & Thesis | **Ylias** | Research Question / Hypothesis, Thesis Statement |
+| 15 | 0:49:00–0:51:30 | 2.5m | Thesis Clinic: Weak, Fact, or Arguable Thesis? | **Wout** | Live 3-candidate class poll |
+| 16 | 0:51:30–0:54:30 | 3.0m | Architecture of a Paper: Structure & Lit Review | **Ylias** | Structure (Intro, Body, Conclusion), Literature Review |
+| 17 | 0:54:30–0:57:30 | 3.0m | Research Integrity: Evidence, Paraphrasing & Plagiarism | **Wout** | Use of Evidence & Citations, Paraphrasing vs. Quoting, Avoiding Plagiarism |
+| 18 | 0:57:30–1:00:00 | 2.5m | Academic Voice, Coherence & Transition Sentences | **Ylias** | Formal Academic Tone, Logical Flow & Coherence, Transition Sentences |
+| 19 | 1:00:00–1:03:00 | 3.0m | From Summary to High Marks: Arguments & Critical Analysis | **Wout** | Argument Development, Critical Analysis vs. Summary |
+| 20 | 1:03:00–1:06:00 | 3.0m | Presenting Data Clearly & Writing Strong Conclusions | **Ylias** | Data Presentation (Tables & Graphs), Conclusion & Implications |
+| 21 | 1:06:00–1:09:00 | 3.0m | APA 7th Masterclass: In-Text & Reference List | **Wout** | Proper APA Referencing Styles (In-Text & Bibliography) |
+| 22 | 1:09:00–1:24:00 | **15.0m** | **Workshop Round 2: Academic & APA Challenge (50 pts)** | **Ylias & Wout** | **10m live lab (8 Qs + Academic Paragraph + APA Ref) + 5m `/dashboard` debrief** |
+| 23 | 1:24:00–1:27:00 | 3.0m | Final Class Leaderboard & Misconceptions Debrief | **Ylias & Wout** | Live `/dashboard` finale |
+| 24 | 1:27:00–1:30:00 | 3.0m | 4 Golden Rules, 30-Term Guide QR & Open Q&A | **Ylias & Wout** | Recap + `/reference` bookmark |
 
 ---
 
 ## 2. Copy-Paste Master Prompt for Gemini (Google Slides / Gemini Web)
 
-Copy everything inside the code block below and paste it into Gemini if you want Gemini to create a fresh Google Slides deck from scratch:
-
 ```text
-Create a clean, modern 16-slide 16:9 presentation titled "Formal & Academic Writing" for two university IT students (Ylias and Wout) teaching their classmates.
+Create a clean, modern 24-slide 16:9 presentation titled "Formal & Academic Writing" designed for a full 90-minute (1.5 hour) university IT lecture block co-taught by two students (Ylias and Wout), paired with a live interactive website at https://formal-academic-writing.vercel.app (Session Code: CLASS1).
 
-VISUAL STYLE GUIDELINES:
-- Editorial, minimalist academic-modern theme (clean, spacious, zero clutter).
-- Background: Warm off-white / ivory (#FAF9F6) for content slides; deep slate navy (#0F172A) for Slide 1 (Title).
-- Primary Text: Deep slate (#0F172A), secondary muted slate (#475569).
-- Accent Colors:
-  - Royal Indigo (#3730A3) for Part 1 (Formal Writing)
-  - Deep Teal (#0F766E) for Part 2 (Academic Writing)
-  - Warm Amber (#B45309) for Part 3 (Interactive Website Challenge)
-- Typography: Clean geometric sans-serif headings, generous whitespace, max 3–5 concise bullets per card, use comparison tables and Before/After cards rather than walls of text.
-- Include a subtle top-right pill badge on every slide showing the speaker ("SPEAKER: YLIAS", "SPEAKER: WOUT", or "SPEAKER: YLIAS & WOUT") and include detailed speaker notes for every slide.
+VISUAL STYLE:
+- Editorial academic-modern aesthetic with generous whitespace and zero clutter.
+- Warm ivory background (#FAF9F6) for content slides; deep slate navy (#0F172A) for Slide 1 (Title) and Slide 13 (5-Min Break).
+- Accents: Royal Indigo (#3730A3) for Act 1 (Formal Writing), Deep Teal (#0F766E) for Act 2 (Academic Writing), Warm Amber (#B45309) for interactive polls & live labs.
+- Include a top-right speaker badge on every slide ("SPEAKER: YLIAS", "SPEAKER: WOUT", or "SPEAKER: YLIAS & WOUT"), footer timestamp cues, and full speaker notes with handoff lines.
 
-Use the exact 16-slide outline and speaker notes below:
+Follow the exact 24-slide structure, timing, and speaker split below:
 [PASTE SECTION 3 BELOW]
 ```
 
 ---
 
-## 3. Complete Slide-by-Slide Content & Speaker Notes
+## 3. Slide-by-Slide Content & Speaker Notes (24 Slides · 90 Minutes)
 
-### Slide 1 — Title Slide (`YLIAS & WOUT` · 0:30)
-- **Layout:** Dark slate hero slide with left vertical Indigo + Teal accent stripe.
-- **Title:** Formal & Academic Writing
-- **Subtitle:** Practical workplace emails, evidence-based research writing, and a live auto-scored writing lab.
-- **Footer:** Presented by Ylias & Wout · Interactive Class Workshop
-- **Speaker Notes:**
-  - **Ylias:** "Hey everyone! Today Wout and I are teaching Formal and Academic Writing—and we promise not to just read definitions off a screen."
-  - **Wout:** "We have two short theory sections followed by a live interactive website challenge where your writing gets auto-scored and we debrief the class dashboard together."
-  - *Handoff to Ylias.*
+### Slide 1 — Title (`YLIAS & WOUT` · 0:00–0:01)
+- **Visual:** Dark navy hero with Indigo/Teal left accent bar. Title: *Formal & Academic Writing*. Subtitle: *From workplace emails to APA 7th research papers — with 2 live auto-scored writing rounds.* Footer: *Presented by Ylias & Wout · formal-academic-writing.vercel.app*.
+- **Notes:** Welcome the class, promise zero 90-minute monologue—two crisp theory blocks paired with two live auto-scored writing rounds and a real-time dashboard. Handoff to Ylias.
 
----
+### Slide 2 — Icebreaker: Would You Reply to This Email? (`YLIAS` · 0:01–0:03:30)
+- **Visual:** Left red email box (`From: xx_shadowfox99@gmail.com`, `Subject: URGENT QUESTION!!!!`, `"yo, i saw u guys had a cybersecurity internship opening. can u send me the info?? im really good with linux and stuff lol... thx - Sent from my iPhone"`). Right card: 3 class discussion questions.
+- **Notes:** Read aloud dramatically; ask the class to shout out every flaw in 30 seconds. Connect to real internships and bachelor theses. Handoff to Wout.
 
-### Slide 2 — Why Strong Writing Matters & Today's Plan (`YLIAS` · 1:00)
-- **Layout:** Three equal rounded cards side by side (Indigo, Teal, Amber top bars).
-- **Card 1 — 1. Formal Writing:** Emails to lecturers, clients & recruiters; clear structure, tone & CTAs; handling sensitive topics; live Before/After email makeover.
-- **Card 2 — 2. Academic Writing:** Research questions, thesis & structure; literature reviews & avoiding plagiarism; critical analysis vs. summary; data & APA 7th citations.
-- **Card 3 — 3. Live Web Challenge:** 12 rapid-fire scenario questions (60 pts); 2 auto-scored writing makeovers (40 pts); instant rubric feedback; live class dashboard debrief.
-- **Speaker Notes:**
-  - Emphasize why writing matters in ICT/tech: great code or research gets overlooked if internship emails sound sloppy or a bachelor thesis fails APA checks.
-  - Preview the 3-part flow.
-  - *Handoff:* "Before diving into specific rules, Wout will show how Formal and Academic writing overlap—and where they diverge."
+### Slide 3 — Today's 90-Minute Roadmap (`WOUT` · 0:03:30–0:05:30)
+- **Visual:** 4 timeline columns: `0:00–0:25 Act 1 Formal` | `0:25–0:40 Round 1 Lab (50 pts)` | `0:40–1:07 Break + Act 2 Academic` | `1:07–1:30 Round 2 Lab + Finale`.
+- **Notes:** Explain how Round 1 (50 pts) and Round 2 (50 pts) merge automatically into a 100-point class leaderboard, plus a 5-min mid-block break. Handoff to Ylias.
 
----
+### Slide 4 — Formal vs. Academic Writing at a Glance (`YLIAS` · 0:05:30–0:08:00)
+- **Visual:** 3-column comparison table (Goal, Formats, Voice/Pronouns, Evidence, Structure) comparing Formal/Professional vs. Academic writing.
+- **Notes:** Bust the myth that Formal and Academic are identical—first-person `I`/`We` is normal in formal emails, while academic prose steps back and relies on cited evidence. Handoff to Wout.
 
-### Slide 3 — Formal vs. Academic Writing at a Glance (`WOUT` · 1:30)
-- **Layout:** Clean 3-column comparison table (Dimension | Formal/Professional | Academic).
-- **Rows:**
-  - **Primary Goal:** Inform, request, or trigger action clearly | Investigate, argue, and contribute evidence-based knowledge
-  - **Formats:** Emails, cover letters, incident reports, client proposals | Research papers, literature reviews, bachelor theses, lab reports
-  - **Voice & Tone:** Polite, direct, respectful (*"I am writing to request..."*) | Objective, cautious/hedged (*"Findings suggest that..."*)
-  - **Evidence:** Concrete facts, dates, tickets, attachments | Peer-reviewed studies, tables/graphs, APA 7th citations
-  - **Structure:** Subject → Salutation → Purpose → Details → CTA → Signature | Intro (Thesis) → Literature/Body → Critical Analysis → Conclusion
-- **Speaker Notes:**
-  - Both avoid slang and sloppy grammar, but their goals differ: Formal writing drives action fast (first-person "I/we" is fine); Academic writing builds a cautious, source-backed argument.
-  - *Handoff:* "Let's dive into Part 1: Formal Writing. Ylias kicks off with the first 3 seconds of any email."
+### Slide 5 — Subject Line Clarity & Purpose Statement (`WOUT` · 0:08:00–0:10:30)
+- **Visual:** Two large Indigo cards: **Subject Line Clarity** (5–10 words formula `[Action] — [Course/Group]`, weak vs strong) & **Purpose Statement** (state WHY in sentence #1 for mobile inbox previews).
+- **Notes:** Ask a student to upgrade `"Hey quick question about exam"` on the spot. Handoff to Ylias.
 
----
+### Slide 6 — Salutations, Professional Tone & Formal Register (`YLIAS` · 0:10:30–0:13:00)
+- **Visual:** 3 equal cards: **Appropriate Salutations** (`Dear Prof. Peeters,`), **Professional Tone** (calm, zero caps/venting/Discord tone), **Use of Formal Language** (no slang, expand contractions, sharper verbs).
+- **Notes:** Mention that Round 1's auto-scorer specifically flags slang and contractions! Handoff to Wout.
 
-### Slide 4 — First Impressions: Subject, Salutation & Purpose (`YLIAS` · 1:30)
-- **Layout:** 3-column anatomy cards (Indigo accents).
-- **Card 1 — Subject Line Clarity:** 5–10 words summarizing topic + action. Avoid *"Question"* or *"URGENT!!!"*. Example: *"Extension Request — Cloud Security Lab 4 (Group 2B)"*.
-- **Card 2 — Appropriate Salutations:** Match title to recipient (*Dear Prof. Peeters,* / *Dear Dr. Janssens,*). Avoid *"Yo prof"*, *"Hey guys"*, or *"To whom it may concern"* when you know their name.
-- **Card 3 — Purpose Statement:** State WHY you are writing in sentence #1. Example: *"I am writing to request feedback on our sprint report before Friday."*
-- **Speaker Notes:**
-  - Explain the 3-second inbox test: lecturers receive 100+ emails weekly. Clear subject lines make emails searchable; leading with the purpose respects busy readers.
-  - Default one notch more formal on salutations until invited to use first names.
-  - *Handoff:* "Once they open your email, your tone decides how willing they are to help—over to Wout."
+### Slide 7 — Politeness & Active vs. Passive Voice (`WOUT` · 0:13:00–0:15:30)
+- **Visual:** Two side-by-side cards: **Politeness & Courtesy Phrases** (modal verbs `Could you please...`, `Would it be possible...`, gratitude without groveling) & **Active vs. Passive Voice** (default Active for ownership; strategic Passive for diplomacy in incident emails).
+- **Notes:** Explain the IT incident post-mortem rule: active when owning the fix, passive when avoiding public blame. Handoff to Ylias.
 
----
+### Slide 8 — Conciseness, Paragraphs & Proper Formatting (`YLIAS` · 0:15:30–0:18:00)
+- **Visual:** 3 equal cards: **Conciseness** (`due to the fact that` → `because`), **Paragraph Structure** (2–4 sentences, Purpose / Details / Next Step), **Proper Formatting** (blank lines, bullet lists for 3+ items).
+- **Notes:** Have the class verbally trim a bloated sentence in half. Handoff to Wout.
 
-### Slide 5 — Sounding Credible: Tone, Register & Courtesy (`WOUT` · 1:30)
-- **Layout:** Left 2 stacked cards + Right Before/After comparison panel (Red vs. Green).
-- **Left Card 1 — Professional Tone & Formal Language:** Calm, respectful register; zero slang (*cuz, tmrw, lol*); expand contractions (*cannot, I am*); skip `!!` and emojis.
-- **Left Card 2 — Politeness & Courtesy Phrases:** Soften requests with modals (*"Could you please..."*, *"Would it be possible..."*) and specific gratitude.
-- **Right Panel:**
-  - *Too Casual (Red):* `"Send me the slides asap. I cant find them on Canvas and need them for tmrw!!"`
-  - *Formal & Courteous (Green):* `"Could you please share today's presentation slides? I was unable to locate them on Canvas and would appreciate reviewing them before tomorrow's lab."`
-- **Speaker Notes:**
-  - The casual version isn't meant to be rude, yet it reads as demanding because it uses chat habits in email. Modal verbs ("Could you", "Would it be possible") instantly shift the tone.
-  - *Handoff:* "Tone is sorted—now Ylias shows how to keep formal writing sharp instead of bloated."
+### Slide 9 — Call to Action, Grammar & Email Signature (`WOUT` · 0:18:00–0:20:30)
+- **Visual:** 3 equal cards: **Clear Call to Action** (WHO + WHAT + BY WHEN), **Grammar & Spelling** (`their/there/they're`, recipient name check, 15s bottom-to-top proofread), **Email Signature** (`Kind regards,` + full name + class/student ID, kill `Sent from my iPhone`).
+- **Notes:** Explain how proposing two concrete time slots doubles reply speed. Handoff to Ylias.
 
----
+### Slide 10 — Responding Promptly & Handling Sensitive Topics with Tact (`YLIAS` · 0:20:30–0:23:00)
+- **Visual:** Left Indigo card: **Responding Promptly** (24–48h window + 2-sentence holding reply template). Right Amber card: **Handling Sensitive Topics with Tact** (Hostile vs. Tactful teammate example + 4-part formula: Neutral Observation + Shared Impact + Blocker Check + Concrete Next Step).
+- **Notes:** Flag the 4-part tact formula—students use it directly in Round 1 Task B! Handoff to Wout.
 
-### Slide 6 — Writing With Impact: Conciseness, Voice & Structure (`YLIAS` · 1:30)
-- **Layout:** 3 equal cards (Indigo accents).
-- **Card 1 — Conciseness:** Cut filler (*"due to the fact that"* → *"because"*, *"in order to"* → *"to"*). Shorter emails get faster replies.
-- **Card 2 — Active vs. Passive Voice:** Active shows clear ownership (*"Our team patched the server."*). Passive works selectively for diplomacy/process (*"The server was patched at 14:00."*).
-- **Card 3 — Paragraph Structure:** One topic per short paragraph (2–4 sentences): P1 Purpose, P2 Context/Bullets, P3 Next Steps. Never send a 15-line wall of text.
-- **Speaker Notes:**
-  - Bust the myth that formal writing means sounding robotic or wordy—clarity beats length.
-  - Explain when passive voice is actually strategic (avoiding blame during an incident post-mortem).
-  - *Handoff:* "Wout will show us how to finish an email cleanly so people actually reply."
+### Slide 11 — Live Email Makeover: Before vs. After (`WOUT` · 0:23:00–0:26:00)
+- **Visual:** Red `BEFORE` box (`Subject: URGENT!!! hey prof, docker server crashed lol...`) vs. Green `AFTER` box (`Subject: Request to Reschedule Demo — Cloud Project (Group 4)...`).
+- **Notes:** Give the room 30 seconds to call out 5 concrete upgrades, then launch Round 1.
 
----
+### Slide 12 — Workshop Round 1: Formal Challenge (`YLIAS & WOUT` · 0:26:00–0:41:00 · 15 min)
+- **Visual:** Left instructions card (Session `CLASS1`, 8 Formal Qs + Task A Email Makeover + Task B Tactful Team Message = 50 pts). Right dark QR card (`https://formal-academic-writing.vercel.app/?session=CLASS1`).
+- **Notes:** Switch projector to `/dashboard` and start the built-in **`10m Lab`** timer. At 0:36, run a **5-min live debrief**: Ylias covers Q1–Q8 lowest-accuracy items; Wout turns on `Hide Names` and highlights 1 strong Email + 1 strong Tactful Message in the Writing Spotlight.
 
-### Slide 7 — Closing the Loop: CTA, Formatting, Grammar & Signature (`WOUT` · 1:30)
-- **Layout:** 2×2 clean card grid (Indigo accents).
-- **Clear Call to Action (CTA):** State WHO does WHAT and BY WHEN (*"Could you confirm by Thursday 12:00...?"*).
-- **Proper Formatting:** Blank lines between greeting, paragraphs, and closing; bullet lists for 3+ questions/items.
-- **Grammar & Spelling:** Proofread names, dates, and homophones (*their/there/they're*)—typos quietly erode credibility.
-- **Email Signature:** Formal closing (*Kind regards,* / *Sincerely,*) + full name + class/student ID or role. Remove *"Sent from my iPhone"*.
-- **Speaker Notes:**
-  - Without a clear CTA, busy readers postpone replying and forget.
-  - Tip for students: adding your class group / student ID in your signature saves lecturers from hunting through Canvas rosters.
-  - *Handoff:* "Now Ylias covers two workplace etiquette skills that separate pros from amateurs: speed and tact."
+### Slide 13 — 5-Minute Stretch Break (`BOTH` · 0:41:00–0:46:00 · 5 min)
+- **Visual:** Dark navy break slide + reminder to keep workshop tab open and start `5m Break` timer on `/dashboard`.
+- **Notes:** Quick breather before Act 2. At 0:46, Ylias opens Slide 14.
 
----
+### Slide 14 — Research Question, Hypothesis & Thesis Statement (`YLIAS` · 0:46:00–0:49:00)
+- **Visual:** Two Teal cards comparing weak vs. strong **RQ / Hypothesis** and weak vs. strong arguable **Thesis Statement** (with the "Could an expert debate this?" litmus test).
+- **Notes:** Connect directly to bachelor thesis proposals. Handoff to Wout.
 
-### Slide 8 — Professional Etiquette: Speed & Tact (`YLIAS` · 1:30)
-- **Layout:** Two large side-by-side cards (Indigo left, Amber right).
-- **Left — Responding Promptly & Appropriately:** Reply within 24–48 business hours. If you need more time, send a 2-sentence holding reply (*"Thank you for your message. I am checking the logs and will send a full update by tomorrow at 16:00."*).
-- **Right — Handling Sensitive Topics with Tact:** Focus on objective facts and shared solutions, never personal blame. Use neutral *"I noticed..."* framing (*"I noticed the API module is still open and submission is in 48 hours. Are there blockers we can tackle together?"*).
-- **Speaker Notes:**
-  - A 20-second holding reply beats 4 days of silence every single time.
-  - In group projects, blaming teammates makes them defensive; focusing on the shared deadline and blockers gets work done.
-  - *Handoff:* "Let's combine all 15 Formal Writing rules—Wout has a complete Before/After makeover."
+### Slide 15 — Thesis Clinic: Class Vote (`WOUT` · 0:49:00–0:51:30)
+- **Visual:** 3 candidate cards: **A** (topic announcement — Weak), **B** (ransomware stat — Fact, not Thesis), **C** (zero-trust micro-segmentation claim — Strong Thesis).
+- **Notes:** Quick show-of-hands vote on A/B/C; ask one volunteer how to upgrade Candidate A. Handoff to Ylias.
 
----
+### Slide 16 — Structure (IBC) & Literature Review (`YLIAS` · 0:51:30–0:54:30)
+- **Visual:** Two Teal cards: **Intro / Body (PEEL) / Conclusion** & **Literature Review** (thematic synthesis exposing a research gap vs. "laundry list" summaries).
+- **Notes:** Stress PEEL paragraphs and thematic synthesis. Handoff to Wout.
 
-### Slide 9 — Formal Email Makeover: Before vs. After (`WOUT` · 1:30)
-- **Layout:** Two side-by-side email mockup cards (Red "Before" vs. Green "After").
-- **Before (Red):**
-  - `Subject: URGENT!!!`
-  - `hey prof, me and my group cant demo our project tmrw cuz our docker server crashed lol. can we move it?? thx - Sent from my iPhone`
-- **After (Green):**
-  - `Subject: Request to Reschedule Demo — Cloud Project (Group 4)`
-  - `Dear Prof. Peeters, I am writing to request moving our Group 4 demo from tomorrow to Thursday. An unexpected container host failure disrupted our staging environment, and we are currently restoring the backup. Would Thursday at 14:00 or 15:30 work for you? We apologize for the short notice and appreciate your flexibility. Kind regards, Wout De Smet · 2ITF Cloud & Cybersecurity`
-- **Speaker Notes:**
-  - Highlight 5 concrete upgrades: specific subject, respectful salutation, immediate purpose, concrete proposed time slots (CTA), and complete signature.
-  - Hint: "Remember this checklist—you'll rewrite a messy email yourself in our live lab!"
-  - *Handoff:* "That completes Formal Writing. Let's switch to Part 2: Academic Writing with Ylias."
+### Slide 17 — Evidence, Paraphrasing vs. Quoting & Avoiding Plagiarism (`WOUT` · 0:54:30–0:57:30)
+- **Visual:** 3 cards: **Use of Evidence & Citations**, **Paraphrasing vs. Quoting** (85% paraphrase + close-the-tab trick), **Avoiding Plagiarism** (Red warning card calling out **patchwriting**).
+- **Notes:** Spend 30 seconds explaining patchwriting and hint it's tested in Round 2 Q12. Handoff to Ylias.
 
----
+### Slide 18 — Formal Academic Tone, Coherence & Transitions (`YLIAS` · 0:57:30–1:00:00)
+- **Visual:** 3 Teal cards: **Formal Academic Tone** (hedging `suggests`/`indicates`, surname-only `Vermeer (2024)`), **Logical Flow & Coherence** (given-before-new), **Transition Sentences** (contrast/consequence/extension examples).
+- **Notes:** Highlight why cautious hedging sounds more scientific than hype. Handoff to Wout.
 
-### Slide 10 — Academic Foundations: Question, Thesis & Structure (`YLIAS` · 1:30)
-- **Layout:** 3 equal cards (Teal accents).
-- **Research Question & Hypothesis:** Specific, researchable question + testable prediction. Weak: *"Is MFA good?"* Strong: *"To what extent do FIDO2 keys reduce student phishing compromises vs. SMS MFA?"*
-- **Thesis Statement:** Central, arguable claim at the end of the introduction—not a topic announcement (*"This paper talks about..."*) or obvious fact.
-- **Structure (Intro, Body, Conclusion):** Intro (context → gap → thesis); Body (1 claim per paragraph: Point → Evidence → Analysis → Link); Conclusion (synthesis & implications, zero new data).
-- **Speaker Notes:**
-  - Analogy: Research Question = GPS destination, Thesis = argued route, Intro-Body-Conclusion = highway layout.
-  - Biggest mistake: writing a table-of-contents sentence instead of an arguable claim.
-  - *Handoff:* "To support that thesis, you need scholarly sources—Wout covers Literature Reviews, Citations, and Plagiarism."
+### Slide 19 — Argument Development & Critical Analysis vs. Summary (`WOUT` · 1:00:00–1:03:00)
+- **Visual:** Left Teal card: **Argument Development** (Claim → Evidence → Warrant + counterarguments). Right Amber card: **Critical Analysis vs. Summary** (side-by-side Kowalski 2024 phishing study example + 3 critical questions).
+- **Notes:** Show why evaluating sample size & trade-offs separates pass grades from top marks. Handoff to Ylias.
 
----
+### Slide 20 — Data Presentation & Conclusion / Implications (`YLIAS` · 1:03:00–1:06:00)
+- **Visual:** Two Teal cards: **Data Presentation (Tables & Graphs)** (numbered captions, units, prose interpretation—never bare screenshots) & **Conclusion & Implications** (4-step recipe: answer RQ, practical implications, limitations, future research; zero new data).
+- **Notes:** Call out the unlabeled Grafana/Excel screenshot trap. Handoff to Wout.
 
-### Slide 11 — Research Integrity: Literature, Paraphrasing & Plagiarism (`WOUT` · 2:00)
-- **Layout:** 2×2 grid (3 Teal cards + 1 Rose warning card for Plagiarism).
-- **Literature Review:** Synthesize prior research by theme and debate to expose the exact research gap—never a disconnected list of summaries.
-- **Use of Evidence & Citations:** Support every non-trivial claim with peer-reviewed research, benchmarks, or official data. Uncited claim = opinion.
-- **Paraphrasing vs. Quoting:** Paraphrase ~85% of the time in your own sentence structure (still cite!); reserve quotes (+ page #) for exact definitions or iconic wording.
-- **Avoiding Plagiarism:** Avoid **patchwriting** (keeping the source's sentence skeleton while swapping synonyms). Tip: close the paper before writing your paraphrase, then cite it.
-- **Speaker Notes:**
-  - Emphasize patchwriting—the #1 accidental plagiarism trap in student papers (and tested in our live quiz!).
-  - Remind the class: paraphrasing ALWAYS still requires an in-text citation.
-  - *Handoff:* "Now Ylias shows how to make all that research read smoothly with academic tone and transitions."
+### Slide 21 — APA 7th Masterclass: In-Text & Reference List (`WOUT` · 1:06:00–1:09:00)
+- **Visual:** Left box: **In-Text Citations** (`(Vermeer, 2024)`, `Vermeer (2024)`, `&` vs `and`, `et al.`, no first names/URLs). Right box: **Reference List Entry** (`Vermeer, S. (2024). Sentence-case title. Journal, 12(3), 45–61. https://doi.org/...`) with 4 rules for Round 2 Task D.
+- **Notes:** Walk through sentence-case title capitalization carefully so students nail Task D!
 
----
+### Slide 22 — Workshop Round 2: Academic & APA Challenge (`YLIAS & WOUT` · 1:09:00–1:24:00 · 15 min)
+- **Visual:** Left instructions card (Round 2 tab: 8 Academic Qs + Task C Academic Paragraph & In-Text APA + Task D APA 7th Reference Entry = 50 pts). Right dark QR card.
+- **Notes:** Switch to `/dashboard` and start the **`10m Lab`** timer. At 1:19, run a **5-min Round 2 debrief**: Wout unpacks Q9–Q16 hardest items; Ylias showcases 1 strong Academic Paragraph + 1 spotless APA Reference in the Round 2 Spotlight.
 
-### Slide 12 — Academic Voice, Coherence & Transition Sentences (`YLIAS` · 1:30)
-- **Layout:** 3 equal cards (Teal accents).
-- **Formal Academic Tone:** Objective, precise, no hype (*obviously, awesome, forever*). Use academic hedging (*suggests, indicates, appears to*). Avoid contractions and *"I think"*.
-- **Logical Flow & Coherence:** Organize logically (general → specific, claim → counter-claim). Use given-before-new flow. Test: read only your topic sentences in sequence.
-- **Transition Sentences:** Explicitly signpost relationships: Contrast (*However, Despite these gains...*), Consequence (*Consequently, Therefore*), Addition (*Building on this finding...*).
-- **Speaker Notes:**
-  - Explain why hedging sounds MORE authoritative in science: data rarely proves something universally forever.
-  - Give a quick transition example linking cloud cost savings to cold-start latency.
-  - *Handoff:* "Next, Wout covers the #1 grade-booster in university writing: Critical Analysis and Data Presentation."
+### Slide 23 — Final Class Leaderboard & Insights (`YLIAS & WOUT` · 1:24:00–1:27:00 · 3 min)
+- **Visual:** 3 recap cards anchoring the live `/dashboard` finale: Compare Formal vs. Academic %, Top 3 Misconceptions, Leaderboard Shoutout.
+- **Notes:** Stay mostly live on `/dashboard` for the final reveal and celebration.
 
----
-
-### Slide 13 — Thinking Critically: Arguments, Analysis & Data (`WOUT` · 2:00)
-- **Layout:** 3 equal cards (Teal / Amber highlight / Teal).
-- **Argument Development:** Claim → Evidence → Reasoning (Warrant). Address the strongest counterargument honestly and state boundary conditions.
-- **Critical Analysis vs. Summary:** Summary = WHAT happened (*"Vermeer found +14% output"*). Critical Analysis = WHY it matters & its limits (*"Yet a 22% mentoring drop suggests hidden long-term costs"*).
-- **Data Presentation (Tables & Graphs):** Tables for exact numbers; graphs for trends. Always include numbered captions, units, labeled axes, and prose interpretation (never just *"See graph below"*).
-- **Speaker Notes:**
-  - Summarizing earns a pass; critical analysis (evaluating sample size, methodology, trade-offs) earns top marks.
-  - Remind IT students never to drop an unlabeled Grafana/Excel screenshot into a report without referencing `Figure 1` in the text.
-  - *Handoff:* "Ylias wraps up Academic Writing with Conclusions and APA 7th Referencing."
-
----
-
-### Slide 14 — Conclusions, Implications & APA 7th Referencing (`YLIAS` · 2:00)
-- **Layout:** Left column card (Conclusion & Implications) + Right wide syntax box (APA 7th Guide).
-- **Conclusion & Implications:** Synthesize how evidence answers the RQ, state practical implications, acknowledge limitations, and suggest future work. Zero new data!
-- **APA 7th Syntax Box:**
-  - **Parenthetical:** `...output rose by 14% (Vermeer, 2024).`
-  - **Narrative:** `Vermeer (2024) reported a 14% rise...`
-  - **2 Authors / 3+:** `(Janssens & Vermeulen, 2024)` | `(Patel et al., 2023)`
-  - **Reference List (alphabetical, hanging indent):** `Vermeer, S. (2024). Hybrid engineering workflows and team mentoring. Journal of Applied IT, 12(3), 45–61. https://doi.org/10.xxxx/jait.2024`
-  - **Golden Rule:** 1-to-1 match between in-text citations and References. Never include first names or raw URLs in-text.
-- **Speaker Notes:**
-  - Highlight the 3 most common APA 7th mistakes: including first names `(Sarah Vermeer, 2024)`, using `and` instead of `&` inside parentheses, and pasting raw URLs in-text.
-  - Tip: "Keep `(Vermeer, 2024)` in mind—you'll need it in 60 seconds!"
-  - *Handoff:* "Enough theory from us—Wout is launching our live class challenge!"
-
----
-
-### Slide 15 — Your Turn: Live Writing Challenge (`WOUT` · 1:00 intro + 8:00 activity)
-- **Layout:** Left step-by-step instructions card (Amber) + Right dark navy QR Code / Session Code callout box.
-- **Instructions:**
-  1. Scan the QR code on the projector (or open the workshop link).
-  2. Enter your name/nickname + Session Code: `CLASS1`.
-  3. Complete Part 1 Formal Quiz (30 pts) + Part 2 Academic Quiz (30 pts).
-  4. Complete Part 3 Live Writing Lab (40 pts): Email Makeover + Academic Paragraph with APA 7th.
-  5. Submit for instant rubric feedback and live class dashboard results!
-- **Speaker Notes:**
-  - Switch projector tab to `https://formal-academic-writing.vercel.app/dashboard` so students can scan the live QR code immediately.
-  - Mention that names can be hidden on the projector during debrief.
-  - Walk around while students work (~8 minutes) and watch submissions stream onto `/dashboard`.
-
----
-
-### Slide 16 — Live Class Results & 4 Rules to Remember (`YLIAS & WOUT` · 3:00)
-- **Layout:** Clean 2×2 takeaway summary grid (2 Indigo Formal rules + 2 Teal Academic rules).
-- **1. Respect the Reader's Time (Formal):** Clear subject, purpose in line 1, clean spacing, explicit CTA.
-- **2. Stay Courteous & Tactful (Formal):** Expand contractions, polite modals, prompt holding replies, blame-free conflict resolution.
-- **3. Analyze, Don't Just Summarize (Academic):** Arguable thesis, synthesized literature, balanced trade-offs, cautious hedging, smooth transitions.
-- **4. Cite Every Borrowed Idea (APA 7th):** Paraphrase in your own syntax (no patchwriting), `(Surname, Year)` in-text, 1-to-1 References match.
-- **Speaker Notes:**
-  - **First:** Debrief live on `/dashboard`!
-    - **Ylias:** Discuss the class averages, Formal vs. Academic comparison, and the 2 lowest-accuracy quiz questions.
-    - **Wout:** Open the anonymous Writing Lab Spotlight and walk through 1 strong Email Makeover + 1 strong Academic Paragraph.
-  - **Together:** Return to Slide 16 for the 4 takeaways, point classmates to `/reference` (the 30-term study cheat sheet), and open the floor for Q&A!
+### Slide 24 — 4 Golden Rules, 30-Term Guide QR & Q&A (`YLIAS & WOUT` · 1:27:00–1:30:00 · 3 min)
+- **Visual:** 2×2 golden-rules grid + right dark QR card pointing to `https://formal-academic-writing.vercel.app/reference`.
+- **Notes:** Ylias recaps Rules 1–2, Wout recaps Rules 3–4 + study guide QR, open floor for Q&A!

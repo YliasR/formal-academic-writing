@@ -1,4 +1,5 @@
 export type Track = "formal" | "academic";
+export type WritingTaskId = "email" | "tact" | "academic" | "apaRef";
 
 export interface ReferenceTerm {
   id: string;
@@ -35,7 +36,7 @@ export interface RubricCriterionResult {
 }
 
 export interface WritingTaskScore {
-  taskId: "email" | "academic";
+  taskId: WritingTaskId;
   totalPoints: number;
   maxPoints: number;
   wordCount: number;
@@ -46,10 +47,13 @@ export interface StudentSubmissionInput {
   studentId: string;
   studentName: string;
   sessionCode: string;
+  roundCompleted?: "round1" | "round2" | "both";
   quizAnswers: Record<string, string>;
   emailSubject: string;
   emailBody: string;
+  tactMessage: string;
   academicParagraph: string;
+  apaReference: string;
 }
 
 export interface GradedSubmission {
@@ -57,6 +61,8 @@ export interface GradedSubmission {
   studentName: string;
   sessionCode: string;
   submittedAt: string;
+  round1Done: boolean;
+  round2Done: boolean;
   quizAnswers: Record<string, string>;
   quizBreakdown: Record<string, boolean>;
   formalQuizScore: number;
@@ -66,8 +72,16 @@ export interface GradedSubmission {
   emailSubject: string;
   emailBody: string;
   emailScore: WritingTaskScore;
+  tactMessage: string;
+  tactScore: WritingTaskScore;
   academicParagraph: string;
   academicScore: WritingTaskScore;
+  apaReference: string;
+  apaRefScore: WritingTaskScore;
+  formalTotal: number;
+  formalMax: number;
+  academicTotal: number;
+  academicMax: number;
   totalScore: number;
   maxScore: number;
 }
@@ -83,7 +97,7 @@ export interface QuestionStat {
 }
 
 export interface CriterionStat {
-  taskId: "email" | "academic";
+  taskId: WritingTaskId;
   criterionId: string;
   label: string;
   passCount: number;
@@ -99,6 +113,8 @@ export interface DashboardSummary {
   requiresPinToReset: boolean;
   updatedAt: string;
   participantCount: number;
+  round1Count: number;
+  round2Count: number;
   averageTotal: number;
   medianTotal: number;
   averageFormalPct: number;
@@ -114,11 +130,14 @@ export interface DashboardSummary {
   leaderboard: {
     studentId: string;
     studentName: string;
+    round1Done: boolean;
+    round2Done: boolean;
     totalScore: number;
+    formalTotal: number;
+    academicTotal: number;
     formalQuizScore: number;
     academicQuizScore: number;
-    emailPoints: number;
-    academicPoints: number;
+    writingTotal: number;
     submittedAt: string;
   }[];
   writingSamples: {
@@ -127,10 +146,20 @@ export interface DashboardSummary {
     emailSubject: string;
     emailBody: string;
     emailPoints: number;
+    emailMax: number;
     emailCriteria: RubricCriterionResult[];
+    tactMessage: string;
+    tactPoints: number;
+    tactMax: number;
+    tactCriteria: RubricCriterionResult[];
     academicParagraph: string;
     academicPoints: number;
+    academicMax: number;
     academicCriteria: RubricCriterionResult[];
+    apaReference: string;
+    apaRefPoints: number;
+    apaRefMax: number;
+    apaRefCriteria: RubricCriterionResult[];
     submittedAt: string;
   }[];
 }

@@ -8,7 +8,6 @@ const COLORS = {
   white: "FFFFFF",
   slateDark: "0F172A",
   slateMid: "475569",
-  slateLight: "E2E8F0",
   border: "E2E0D8",
   formal: "3730A3",
   formalSoft: "EEF2FF",
@@ -24,18 +23,31 @@ const COLORS = {
 
 const FONT_HEAD = "Calibri";
 const FONT_BODY = "Calibri";
+const TOTAL_SLIDES = 24;
+const LIVE_URL = "https://formal-academic-writing.vercel.app";
 
 const pptx = new PptxGenJS();
 pptx.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in
 pptx.author = "Ylias & Wout";
 pptx.company = "Thomas More — IT Factory";
-pptx.title = "Formal & Academic Writing";
-pptx.subject = "Student Class Presentation & Interactive Workshop";
+pptx.title = "Formal & Academic Writing (90-Minute Interactive Lecture)";
+pptx.subject = "Student Class Presentation & 2-Round Live Workshop";
 
-function addHeader(slide, { section, title, speaker, accent, slideNum }) {
+const qrDataUrl = await QRCode.toDataURL(`${LIVE_URL}/?session=CLASS1`, {
+  width: 480,
+  margin: 1,
+  color: { dark: "#0F172A", light: "#FFFFFF" },
+});
+
+const refQrDataUrl = await QRCode.toDataURL(`${LIVE_URL}/reference`, {
+  width: 420,
+  margin: 1,
+  color: { dark: "#0F172A", light: "#FFFFFF" },
+});
+
+function addHeader(slide, { section, title, speaker, accent, slideNum, timeTag }) {
   slide.background = { color: COLORS.paper };
 
-  // Subtle top accent bar
   slide.addShape(pptx.ShapeType.rect, {
     x: 0,
     y: 0,
@@ -45,12 +57,11 @@ function addHeader(slide, { section, title, speaker, accent, slideNum }) {
     line: { color: accent, width: 0 },
   });
 
-  // Section pill
   slide.addText(section.toUpperCase(), {
     x: 0.7,
-    y: 0.38,
-    w: 6.5,
-    h: 0.3,
+    y: 0.36,
+    w: 7.2,
+    h: 0.28,
     fontFace: FONT_BODY,
     fontSize: 10.5,
     bold: true,
@@ -58,7 +69,6 @@ function addHeader(slide, { section, title, speaker, accent, slideNum }) {
     charSpacing: 1.5,
   });
 
-  // Speaker badge (top right)
   const speakerBg =
     speaker === "YLIAS"
       ? COLORS.formalSoft
@@ -73,40 +83,38 @@ function addHeader(slide, { section, title, speaker, accent, slideNum }) {
         : COLORS.amber;
 
   slide.addShape(pptx.ShapeType.roundRect, {
-    x: 10.45,
-    y: 0.35,
-    w: 2.18,
-    h: 0.38,
+    x: 10.35,
+    y: 0.33,
+    w: 2.28,
+    h: 0.36,
     fill: { color: speakerBg },
     line: { color: speakerFg, width: 0.75 },
     rectRadius: 0.18,
   });
   slide.addText(`SPEAKER: ${speaker}`, {
-    x: 10.45,
-    y: 0.37,
-    w: 2.18,
-    h: 0.34,
+    x: 10.35,
+    y: 0.35,
+    w: 2.28,
+    h: 0.32,
     align: "center",
     valign: "middle",
     fontFace: FONT_BODY,
-    fontSize: 9.5,
+    fontSize: 9.2,
     bold: true,
     color: speakerFg,
   });
 
-  // Main slide title
   slide.addText(title, {
     x: 0.7,
-    y: 0.72,
+    y: 0.68,
     w: 11.9,
-    h: 0.65,
+    h: 0.62,
     fontFace: FONT_HEAD,
-    fontSize: 28,
+    fontSize: 26,
     bold: true,
     color: COLORS.slateDark,
   });
 
-  // Footer
   slide.addShape(pptx.ShapeType.line, {
     x: 0.7,
     y: 7.02,
@@ -114,19 +122,22 @@ function addHeader(slide, { section, title, speaker, accent, slideNum }) {
     h: 0,
     line: { color: COLORS.border, width: 0.75 },
   });
-  slide.addText("Formal & Academic Writing · Ylias & Wout", {
-    x: 0.7,
+  slide.addText(
+    `Formal & Academic Writing · Ylias & Wout${timeTag ? `  ·  ${timeTag}` : ""}`,
+    {
+      x: 0.7,
+      y: 7.08,
+      w: 8.5,
+      h: 0.28,
+      fontFace: FONT_BODY,
+      fontSize: 9.5,
+      color: COLORS.slateMid,
+    }
+  );
+  slide.addText(`${slideNum} / ${TOTAL_SLIDES}`, {
+    x: 11.3,
     y: 7.08,
-    w: 6.0,
-    h: 0.28,
-    fontFace: FONT_BODY,
-    fontSize: 9.5,
-    color: COLORS.slateMid,
-  });
-  slide.addText(`${slideNum} / 16`, {
-    x: 11.4,
-    y: 7.08,
-    w: 1.23,
+    w: 1.33,
     h: 0.28,
     align: "right",
     fontFace: FONT_BODY,
@@ -149,7 +160,7 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
   if (accent) {
     slide.addShape(pptx.ShapeType.rect, {
       x: x + 0.2,
-      y: y + 0.2,
+      y: y + 0.18,
       w: 0.45,
       h: 0.06,
       fill: { color: accent },
@@ -158,9 +169,9 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
   }
   slide.addText(title, {
     x: x + 0.2,
-    y: y + 0.34,
+    y: y + 0.32,
     w: w - 0.4,
-    h: 0.4,
+    h: 0.38,
     fontFace: FONT_HEAD,
     fontSize: 15,
     bold: true,
@@ -174,11 +185,11 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
       })),
       {
         x: x + 0.2,
-        y: y + 0.82,
+        y: y + 0.78,
         w: w - 0.4,
-        h: h - 1.0,
+        h: h - 0.94,
         fontFace: FONT_BODY,
-        fontSize: 12.5,
+        fontSize: 12.2,
         color: COLORS.slateMid,
         valign: "top",
       }
@@ -186,11 +197,11 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
   } else {
     slide.addText(body, {
       x: x + 0.2,
-      y: y + 0.82,
+      y: y + 0.78,
       w: w - 0.4,
-      h: h - 1.0,
+      h: h - 0.94,
       fontFace: FONT_BODY,
-      fontSize: 12.5,
+      fontSize: 12.2,
       color: COLORS.slateMid,
       valign: "top",
     });
@@ -198,172 +209,132 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
 }
 
 // ============================================================================
-// SLIDE 1 — TITLE SLIDE (YLIAS & WOUT · 0.5 min)
+// SLIDE 1 — TITLE (YLIAS & WOUT · 0:00–0:01 · 1.0 min)
 // ============================================================================
 {
   const s = pptx.addSlide();
   s.background = { color: COLORS.slateDark };
+  s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.22, h: 7.5, fill: { color: COLORS.formal }, line: { color: COLORS.formal, width: 0 } });
+  s.addShape(pptx.ShapeType.rect, { x: 0.22, y: 0, w: 0.1, h: 7.5, fill: { color: COLORS.academic }, line: { color: COLORS.academic, width: 0 } });
 
-  s.addShape(pptx.ShapeType.rect, {
-    x: 0,
-    y: 0,
-    w: 0.22,
-    h: 7.5,
-    fill: { color: COLORS.formal },
-    line: { color: COLORS.formal, width: 0 },
+  s.addText("90-MINUTE INTERACTIVE LECTURE & WORKSHOP", {
+    x: 1.0, y: 1.45, w: 10, h: 0.4, fontFace: FONT_BODY, fontSize: 12, bold: true, color: "A5B4FC", charSpacing: 2.5,
   });
-  s.addShape(pptx.ShapeType.rect, {
-    x: 0.22,
-    y: 0,
-    w: 0.1,
-    h: 7.5,
-    fill: { color: COLORS.academic },
-    line: { color: COLORS.academic, width: 0 },
-  });
-
-  s.addText("CLASSROOM WORKSHOP & PRESENTATION", {
-    x: 1.0,
-    y: 1.55,
-    w: 10,
-    h: 0.4,
-    fontFace: FONT_BODY,
-    fontSize: 12,
-    bold: true,
-    color: "A5B4FC",
-    charSpacing: 2.5,
-  });
-
   s.addText("Formal & Academic\nWriting", {
-    x: 1.0,
-    y: 2.05,
-    w: 10.5,
-    h: 2.1,
-    fontFace: FONT_HEAD,
-    fontSize: 52,
-    bold: true,
-    color: COLORS.white,
-    lineSpacingMultiple: 1.05,
+    x: 1.0, y: 1.95, w: 10.5, h: 2.1, fontFace: FONT_HEAD, fontSize: 52, bold: true, color: COLORS.white, lineSpacingMultiple: 1.05,
   });
-
   s.addText(
-    "Practical workplace emails, evidence-based research writing,\nand a live auto-scored writing lab.",
-    {
-      x: 1.0,
-      y: 4.25,
-      w: 9.0,
-      h: 0.9,
-      fontFace: FONT_BODY,
-      fontSize: 19,
-      color: "CBD5E1",
-    }
+    "From workplace emails to APA 7th research papers — with 2 live auto-scored writing rounds and a real-time class dashboard.",
+    { x: 1.0, y: 4.18, w: 9.2, h: 0.95, fontFace: FONT_BODY, fontSize: 18.5, color: "CBD5E1" }
   );
-
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 1.0,
-    y: 5.55,
-    w: 5.2,
-    h: 0.72,
-    fill: { color: "1E293B" },
-    line: { color: "334155", width: 1 },
-    rectRadius: 0.14,
+    x: 1.0, y: 5.5, w: 6.1, h: 0.72, fill: { color: "1E293B" }, line: { color: "334155", width: 1 }, rectRadius: 0.14,
   });
-  s.addText("Presented by Ylias & Wout  ·  Interactive Session", {
-    x: 1.2,
-    y: 5.63,
-    w: 4.8,
-    h: 0.55,
-    valign: "middle",
-    fontFace: FONT_BODY,
-    fontSize: 14,
-    bold: true,
-    color: COLORS.white,
+  s.addText("Presented by Ylias & Wout  ·  formal-academic-writing.vercel.app", {
+    x: 1.2, y: 5.58, w: 5.7, h: 0.55, valign: "middle", fontFace: FONT_BODY, fontSize: 13.5, bold: true, color: COLORS.white,
   });
 
   s.addNotes(
-    `[SPEAKERS: Ylias & Wout | TIME: 0:30]\n` +
-      `- YLIAS: "Hey everyone! Today Wout and I are covering Formal and Academic Writing—and we promise not to just read definitions off a screen."\n` +
-      `- WOUT: "We split today into two crisp theory parts followed by a live interactive website challenge where your writing gets auto-scored and we look at the class results together."\n` +
-      `- HANDOFF: Ylias takes Slide 2.`
+    `[SPEAKERS: Ylias & Wout | TIME: 0:00–0:01 (1:00)]\n` +
+      `- YLIAS: "Welcome everyone! We have a full 90-minute block today on Formal and Academic Writing—and we designed it so you're NOT just staring at slides for an hour and a half."\n` +
+      `- WOUT: "You'll get two crisp teaching blocks plus two hands-on live rounds on our workshop website with instant auto-scoring and a live class dashboard."\n` +
+      `- HANDOFF: Ylias opens with the Icebreaker on Slide 2.`
   );
 }
 
 // ============================================================================
-// SLIDE 2 — AGENDA & WHY WRITING MATTERS (YLIAS · 1.0 min)
+// SLIDE 2 — ICEBREAKER (YLIAS · 0:01–0:03:30 · 2.5 min)
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Introduction",
-    title: "Why Strong Writing Matters (And Today's Plan)",
+    section: "Warm-Up · Class Vote",
+    title: "Icebreaker: Would You Reply to This Email?",
     speaker: "YLIAS",
-    accent: COLORS.slateDark,
-    slideNum: 2,
-  });
-
-  addCard(s, {
-    x: 0.7,
-    y: 1.75,
-    w: 3.75,
-    h: 4.65,
-    accent: COLORS.formal,
-    title: "1. Formal Writing",
-    body: [
-      "Emails to lecturers, clients & recruiters",
-      "Clear structure, tone & calls to action",
-      "Handling sensitive workplace situations",
-      "Live Before / After email makeover",
-    ],
-  });
-
-  addCard(s, {
-    x: 4.78,
-    y: 1.75,
-    w: 3.75,
-    h: 4.65,
-    accent: COLORS.academic,
-    title: "2. Academic Writing",
-    body: [
-      "Research questions, thesis & structure",
-      "Literature review & avoiding plagiarism",
-      "Critical analysis vs. plain summary",
-      "Data presentation & APA 7th citations",
-    ],
-  });
-
-  addCard(s, {
-    x: 8.86,
-    y: 1.75,
-    w: 3.77,
-    h: 4.65,
     accent: COLORS.amber,
-    title: "3. Live Web Challenge",
+    slideNum: 2,
+    timeTag: "0:01 – 0:03:30",
+  });
+
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 0.7, y: 1.65, w: 7.4, h: 4.9, fill: { color: COLORS.roseSoft }, line: { color: "FECDD3", width: 1.4 }, rectRadius: 0.16,
+  });
+  s.addText("REALISTIC STUDENT / INTERNSHIP HORROR EMAIL", {
+    x: 1.0, y: 1.9, w: 6.8, h: 0.32, fontFace: FONT_BODY, fontSize: 11, bold: true, color: COLORS.rose,
+  });
+  s.addText(
+    "From: xx_shadowfox99@gmail.com\nSubject: URGENT QUESTION!!!!\n\nyo,\n\ni saw u guys had a cybersecurity internship opening. can u send me the info?? im really good with linux and stuff lol. also i might be busy fridays idk yet. let me know asap!!\n\nthx\n- Sent from my iPhone",
+    { x: 1.0, y: 2.38, w: 6.8, h: 3.9, fontFace: "Consolas", fontSize: 13.2, color: "881337" }
+  );
+
+  addCard(s, {
+    x: 8.45, y: 1.65, w: 4.18, h: 4.9, accent: COLORS.amber,
+    title: "Quick Class Discussion (2 min)",
     body: [
-      "12 rapid-fire scenario questions (60 pts)",
-      "2 auto-scored writing makeovers (40 pts)",
-      "Instant rubric feedback on your screen",
-      "Live class dashboard debrief together",
+      "Hands up: if you're a busy tech lead getting 80 emails a day, do you invite this person to an interview?",
+      "Call out the flaws! How many can the room spot in 30 seconds?",
+      "Key lesson: Great technical skills don't save sloppy communication.",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Ylias | TIME: 1:00]\n` +
-      `- Point out why this matters specifically for ICT / university students: even brilliant technical work gets ignored if your internship email looks sloppy or your bachelor thesis fails APA checks.\n` +
-      `- Walk quickly across the three cards: Part 1 Formal (workplace/professional), Part 2 Academic (research/papers), Part 3 Live interactive website task (~8 mins) + results dashboard.\n` +
-      `- HANDOFF: "Before diving into the rules, Wout will show how Formal and Academic writing overlap—and where they differ."`
+    `[SPEAKER: Ylias | TIME: 0:01–0:03:30 (2:30)]\n` +
+      `- Read the email aloud dramatically (it gets an instant laugh and wakes up the room!).\n` +
+      `- Ask the class to shout out 4–5 problems: spammy subject, 'yo', lowercase 'i', slang ('u', 'lol', 'thx', 'asap'), vague request, zero name/signature.\n` +
+      `- Tie it to their reality: internship applications, client emails, and bachelor theses.\n` +
+      `- HANDOFF: "Wout will walk us through our 90-minute game plan so you know what's coming."`
   );
 }
 
 // ============================================================================
-// SLIDE 3 — FORMAL VS ACADEMIC AT A GLANCE (WOUT · 1.5 min)
+// SLIDE 3 — 90-MINUTE ROADMAP (WOUT · 0:03:30–0:05:30 · 2.0 min)
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Agenda",
+    title: "Today's 90-Minute Lecture & Workshop Plan",
+    speaker: "WOUT",
+    accent: COLORS.slateDark,
+    slideNum: 3,
+    timeTag: "0:03:30 – 0:05:30",
+  });
+
+  const blocks = [
+    { x: 0.7, title: "0:00 – 0:25", sub: "Act 1: Formal Writing", accent: COLORS.formal, body: ["All 15 Canvas formal terms", "Real IT & internship examples", "Live email dissection"] },
+    { x: 3.74, title: "0:25 – 0:40", sub: "Round 1 Lab (50 pts)", accent: COLORS.amber, body: ["8 Formal Quiz Qs (24 pts)", "Email Makeover + Tact msg", "Live /dashboard debrief"] },
+    { x: 6.78, title: "0:40 – 1:07", sub: "Break + Act 2: Academic", accent: COLORS.academic, body: ["5-min stretch break", "All 15 Academic terms", "Thesis Clinic + APA 7th"] },
+    { x: 9.82, title: "1:07 – 1:30", sub: "Round 2 Lab + Finale", accent: COLORS.green, body: ["8 Academic Qs + 2 APA tasks", "Live /dashboard spotlight", "Leaderboard & Q&A"] },
+  ];
+
+  for (const b of blocks) {
+    addCard(s, {
+      x: b.x, y: 1.75, w: 2.82, h: 4.75, accent: b.accent,
+      title: `${b.title}\n${b.sub}`,
+      body: b.body,
+    });
+  }
+
+  s.addNotes(
+    `[SPEAKER: Wout | TIME: 0:03:30–0:05:30 (2:00)]\n` +
+      `- Walk through the 4 timeline cards so students see they get a hands-on round after each theory sprint AND a 5-minute break right in the middle.\n` +
+      `- Mention that Round 1 (50 pts) + Round 2 (50 pts) combine automatically into 100 pts on the live leaderboard.\n` +
+      `- HANDOFF: "Before zooming into email rules, Ylias will map out how Formal and Academic writing compare."`
+  );
+}
+
+// ============================================================================
+// SLIDE 4 — FORMAL VS ACADEMIC AT A GLANCE (YLIAS · 0:05:30–0:08:00 · 2.5 min)
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
     section: "Big Picture",
     title: "Formal vs. Academic Writing at a Glance",
-    speaker: "WOUT",
+    speaker: "YLIAS",
     accent: COLORS.slateDark,
-    slideNum: 3,
+    slideNum: 4,
+    timeTag: "0:05:30 – 0:08:00",
   });
 
   const rows = [
@@ -374,1134 +345,1068 @@ function addCard(slide, { x, y, w, h, title, body, accent, fill = COLORS.white }
     ],
     [
       { text: "Primary Goal", options: { bold: true, fill: COLORS.white } },
-      { text: "Inform, request, or trigger an action clearly", options: { fill: COLORS.formalSoft } },
+      { text: "Inform, request, or trigger a clear action fast", options: { fill: COLORS.formalSoft } },
       { text: "Investigate, argue, and contribute evidence-based knowledge", options: { fill: COLORS.academicSoft } },
     ],
     [
-      { text: "Typical Formats", options: { bold: true, fill: COLORS.white } },
-      { text: "Emails, cover letters, incident reports, client proposals", options: { fill: COLORS.white } },
+      { text: "Common Formats", options: { bold: true, fill: COLORS.white } },
+      { text: "Emails, cover letters, incident reports, client updates", options: { fill: COLORS.white } },
       { text: "Research papers, literature reviews, bachelor theses, lab reports", options: { fill: COLORS.white } },
     ],
     [
-      { text: "Voice & Tone", options: { bold: true, fill: COLORS.white } },
+      { text: "Voice & Pronouns", options: { bold: true, fill: COLORS.white } },
       { text: "Polite, direct, respectful ('I am writing to request...')", options: { fill: COLORS.formalSoft } },
       { text: "Objective, cautious/hedged ('Findings suggest that...')", options: { fill: COLORS.academicSoft } },
     ],
     [
       { text: "Evidence Style", options: { bold: true, fill: COLORS.white } },
       { text: "Concrete facts, dates, tickets, attachments", options: { fill: COLORS.white } },
-      { text: "Peer-reviewed sources, data tables/graphs, APA 7th citations", options: { fill: COLORS.white } },
+      { text: "Peer-reviewed studies, tables/graphs, APA 7th citations", options: { fill: COLORS.white } },
     ],
     [
-      { text: "Structure", options: { bold: true, fill: COLORS.white } },
-      { text: "Subject -> Salutation -> Purpose -> Details -> Call to Action -> Signature", options: { fill: COLORS.formalSoft } },
-      { text: "Introduction (Thesis) -> Literature / Body -> Critical Analysis -> Conclusion", options: { fill: COLORS.academicSoft } },
+      { text: "Macro Structure", options: { bold: true, fill: COLORS.white } },
+      { text: "Subject -> Salutation -> Purpose -> Details -> CTA -> Signature", options: { fill: COLORS.formalSoft } },
+      { text: "Intro (Thesis) -> Literature / Body -> Critical Analysis -> Conclusion", options: { fill: COLORS.academicSoft } },
     ],
   ];
 
   s.addTable(rows, {
-    x: 0.7,
-    y: 1.68,
-    w: 11.93,
-    colW: [2.3, 4.81, 4.82],
-    rowH: [0.58, 0.85, 0.85, 0.85, 0.85, 0.92],
-    border: { type: "solid", color: COLORS.border, pt: 1 },
-    fontFace: FONT_BODY,
-    fontSize: 13,
-    color: COLORS.slateDark,
-    valign: "middle",
-    margin: [6, 10, 6, 10],
+    x: 0.7, y: 1.65, w: 11.93, colW: [2.3, 4.81, 4.82], rowH: [0.58, 0.85, 0.85, 0.85, 0.85, 0.92],
+    border: { type: "solid", color: COLORS.border, pt: 1 }, fontFace: FONT_BODY, fontSize: 13, color: COLORS.slateDark, valign: "middle", margin: [6, 10, 6, 10],
   });
 
   s.addNotes(
-    `[SPEAKER: Wout | TIME: 1:30]\n` +
-      `- People often lump Formal and Academic writing together—both avoid slang and messy grammar, yes, but their PURPOSE is totally different.\n` +
-      `- Formal writing is action-oriented: get someone to approve, reply, or understand a status fast. First-person 'I' or 'We' is completely fine.\n` +
-      `- Academic writing is inquiry-oriented: build a nuanced, evidence-backed argument and credit every scholarly source in APA.\n` +
-      `- HANDOFF: "Let's start with Part 1: Formal Writing. Ylias is kicking off with the first 3 seconds of any email."`
+    `[SPEAKER: Ylias | TIME: 0:05:30–0:08:00 (2:30)]\n` +
+      `- Clarify the #1 misconception: students think Formal and Academic are identical. Both require clean grammar and no slang, BUT their goals and pronouns differ!\n` +
+      `- In a formal email, 'I' and 'We' are normal and clear. In an academic paper, you step back and let evidence drive the claims.\n` +
+      `- HANDOFF: "Now let's kick off Act 1: Formal Writing. Wout starts with the first 3 seconds of any email."`
   );
 }
 
 // ============================================================================
-// SLIDE 4 — PART 1 FORMAL: EMAIL ANATOMY (YLIAS · 1.5 min)
-// Terms: Subject Line Clarity, Appropriate Salutations, Purpose Statement
+// SLIDE 5 — FORMAL: SUBJECT LINE & PURPOSE STATEMENT (WOUT · 0:08:00–0:10:30 · 2.5 min)
+// Terms: Subject Line Clarity, Purpose Statement
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 1 · Formal Writing",
-    title: "First Impressions: Subject, Salutation & Purpose",
-    speaker: "YLIAS",
-    accent: COLORS.formal,
-    slideNum: 4,
-  });
-
-  addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.formal,
-    title: "Subject Line Clarity",
-    body: [
-      "Summarize topic + action in 5–10 words.",
-      "Avoid vague labels ('Question', 'Help') or spammy caps ('URGENT!!!').",
-      "Good: 'Extension Request — Cloud Security Lab 4 (Group 2B)'",
-    ],
-  });
-
-  addCard(s, {
-    x: 4.78,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.formal,
-    title: "Appropriate Salutations",
-    body: [
-      "Match title & formality to the recipient.",
-      "Use 'Dear Prof. Peeters,' or 'Dear Dr. Janssens,' until invited to use first names.",
-      "Avoid 'Yo prof', 'Hey guys', or 'To whom it may concern' when you know their name.",
-    ],
-  });
-
-  addCard(s, {
-    x: 8.86,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.formal,
-    title: "Purpose Statement",
-    body: [
-      "State WHY you are writing in sentence #1.",
-      "Busy lecturers and managers scan the first two lines on mobile.",
-      "Good: 'I am writing to request feedback on our sprint report before Friday.'",
-    ],
-  });
-
-  s.addNotes(
-    `[SPEAKER: Ylias | TIME: 1:30]\n` +
-      `- Canvas terms covered: Subject Line Clarity, Appropriate Salutations, Purpose Statement.\n` +
-      `- Explain the 3-second inbox test: lecturers get 100+ emails a week. A clear subject line makes your message searchable and immediately understood.\n` +
-      `- Salutation rule: default one notch more formal than you think (Dear Prof. / Dr. + surname). Only switch to first name after they sign off with it.\n` +
-      `- Purpose statement: skip 4 lines of weather small talk—put the reason in line one.\n` +
-      `- HANDOFF: "Once the reader opens the email, your tone decides how they feel about helping you—over to Wout."`
-  );
-}
-
-// ============================================================================
-// SLIDE 5 — FORMAL: TONE, LANGUAGE & COURTESY (WOUT · 1.5 min)
-// Terms: Professional Tone, Use of Formal Language, Politeness & Courtesy Phrases
-// ============================================================================
-{
-  const s = pptx.addSlide();
-  addHeader(s, {
-    section: "Part 1 · Formal Writing",
-    title: "Sounding Credible: Tone, Register & Courtesy",
+    section: "Act 1 · Formal Writing (Terms 1–2 / 15)",
+    title: "The 3-Second Inbox Test: Subject Line & Purpose",
     speaker: "WOUT",
     accent: COLORS.formal,
     slideNum: 5,
+    timeTag: "0:08:00 – 0:10:30",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 5.75,
-    h: 2.3,
-    accent: COLORS.formal,
-    title: "Professional Tone & Formal Language",
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, accent: COLORS.formal,
+    title: "Subject Line Clarity",
     body: [
-      "Keep a calm, respectful register—no slang ('cuz', 'tmrw', 'lol') or text-speak.",
-      "Expand casual contractions ('cannot', 'I am') in high-stakes emails.",
-      "Avoid multiple exclamation marks ('!!') and emojis in formal contexts.",
+      "Formula: [Action / Topic] — [Course, Project, or Group] (5–10 words).",
+      "Weak: 'Question', 'Cloud lab', 'URGENT HELP!!!'",
+      "Strong: 'Lab 3 GitLab Runner Timeout — Cloud Platforms (Group 2B)'",
+      "Never write your entire email inside the subject line.",
+      "Bonus: Good subject lines make your email easy to search 3 weeks later.",
     ],
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 4.28,
-    w: 5.75,
-    h: 2.3,
-    accent: COLORS.formal,
-    title: "Politeness & Courtesy Phrases",
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, accent: COLORS.formal,
+    title: "Purpose Statement (Sentence #1)",
     body: [
-      "Soften requests with modals: 'Could you please...', 'Would it be possible...'",
-      "Acknowledge effort: 'Thank you for your time and assistance.'",
-      "Be polite without groveling—confident + courteous wins.",
+      "State WHY you are writing in the very first sentence.",
+      "Skip long small talk ('Hope your weekend was amazing, crazy weather right...').",
+      "Weak: 'I was thinking about our project and wanted to reach out about something.'",
+      "Strong: 'I am writing to request a 3-day extension on the Cloud Security report due Friday.'",
+      "Mobile preview rule: most people read only the first 100 characters before deciding when to reply.",
     ],
   });
-
-  // Side Comparison Box
-  s.addShape(pptx.ShapeType.roundRect, {
-    x: 6.82,
-    y: 1.72,
-    w: 5.81,
-    h: 4.86,
-    fill: { color: COLORS.white },
-    line: { color: COLORS.border, width: 1 },
-    rectRadius: 0.14,
-  });
-  s.addText("Tone Upgrade Examples", {
-    x: 7.1,
-    y: 1.95,
-    w: 5.2,
-    h: 0.4,
-    fontFace: FONT_HEAD,
-    fontSize: 16,
-    bold: true,
-    color: COLORS.slateDark,
-  });
-
-  s.addShape(pptx.ShapeType.roundRect, {
-    x: 7.1,
-    y: 2.5,
-    w: 5.25,
-    h: 1.65,
-    fill: { color: COLORS.roseSoft },
-    line: { color: "FECDD3", width: 1 },
-    rectRadius: 0.1,
-  });
-  s.addText("TOO DEMANDING / CASUAL", {
-    x: 7.3,
-    y: 2.62,
-    w: 4.8,
-    h: 0.25,
-    fontFace: FONT_BODY,
-    fontSize: 10,
-    bold: true,
-    color: COLORS.rose,
-  });
-  s.addText(
-    "\"Send me the slides asap. I cant find them on Canvas and need them for tmrw!!\"",
-    {
-      x: 7.3,
-      y: 2.95,
-      w: 4.85,
-      h: 1.05,
-      fontFace: FONT_BODY,
-      fontSize: 13.5,
-      italic: true,
-      color: "881337",
-    }
-  );
-
-  s.addShape(pptx.ShapeType.roundRect, {
-    x: 7.1,
-    y: 4.4,
-    w: 5.25,
-    h: 1.85,
-    fill: { color: COLORS.greenSoft },
-    line: { color: "A7F3D0", width: 1 },
-    rectRadius: 0.1,
-  });
-  s.addText("FORMAL & COURTEOUS", {
-    x: 7.3,
-    y: 4.52,
-    w: 4.8,
-    h: 0.25,
-    fontFace: FONT_BODY,
-    fontSize: 10,
-    bold: true,
-    color: COLORS.green,
-  });
-  s.addText(
-    "\"Could you please share today's presentation slides? I was unable to locate them on Canvas and would appreciate reviewing them before tomorrow's lab.\"",
-    {
-      x: 7.3,
-      y: 4.85,
-      w: 4.85,
-      h: 1.25,
-      fontFace: FONT_BODY,
-      fontSize: 13.5,
-      color: "064E3B",
-    }
-  );
 
   s.addNotes(
-    `[SPEAKER: Wout | TIME: 1:30]\n` +
-      `- Canvas terms covered: Professional Tone, Use of Formal Language, Politeness & Courtesy Phrases.\n` +
-      `- Notice how the casual example isn't even meant to be rude—it's just written like a quick chat message, which reads as demanding in email!\n` +
-      `- Point out the magic of modal verbs ('Could you', 'Would it be possible') and replacing 'cant'/'asap'/'tmrw'.\n` +
-      `- HANDOFF: "Now that the tone is right, how do we keep formal writing sharp instead of bloated? Ylias has the next three techniques."`
+    `[SPEAKER: Wout | TIME: 0:08:00–0:10:30 (2:30)]\n` +
+      `- Canvas terms: Subject Line Clarity, Purpose Statement.\n` +
+      `- Explain the mobile notification preview: Subject + Sentence 1 are ALL a lecturer sees on their phone lock screen.\n` +
+      `- Quick check with class: ask someone to turn 'Hey quick question about exam' into a strong subject line on the spot (15 seconds).\n` +
+      `- HANDOFF: "Once they open your email, how do you address them and set the right tone? Over to Ylias."`
   );
 }
 
 // ============================================================================
-// SLIDE 6 — FORMAL: CONCISENESS, VOICE & PARAGRAPHS (YLIAS · 1.5 min)
-// Terms: Conciseness, Active vs. Passive Voice, Paragraph Structure
+// SLIDE 6 — FORMAL: SALUTATIONS, TONE & FORMAL LANGUAGE (YLIAS · 0:10:30–0:13:00 · 2.5 min)
+// Terms: Appropriate Salutations, Professional Tone, Use of Formal Language
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 1 · Formal Writing",
-    title: "Writing With Impact: Conciseness, Voice & Structure",
+    section: "Act 1 · Formal Writing (Terms 3–5 / 15)",
+    title: "Salutations, Professional Tone & Formal Register",
     speaker: "YLIAS",
     accent: COLORS.formal,
     slideNum: 6,
+    timeTag: "0:10:30 – 0:13:00",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.formal,
-    title: "Conciseness",
+    x: 0.7, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Appropriate Salutations",
     body: [
-      "Cut filler phrases—every word should earn its place.",
-      "'Due to the fact that' -> 'Because'",
-      "'In order to' -> 'To'",
-      "'At this point in time' -> 'Now'",
-      "Shorter emails get faster replies.",
+      "Match title + surname: 'Dear Prof. Peeters,' / 'Dear Dr. Janssens,'",
+      "Unknown recipient? Use role: 'Dear Hiring Team,' / 'Dear IT Support,'",
+      "Avoid 'Yo prof', 'Hey guys', or outdated 'To Whom It May Concern' when you know their name.",
+      "Rule: Stay formal until they reply signing their first name.",
     ],
   });
 
   addCard(s, {
-    x: 4.78,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.formal,
-    title: "Active vs. Passive Voice",
+    x: 4.78, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Professional Tone",
     body: [
-      "Active = clear ownership & energy:\n'Our team patched the server.'",
-      "Passive = diplomatic or process-focused:\n'The server was patched at 14:00.'",
-      "Rule: Default to active; use passive intentionally for tact or neutrality.",
+      "Calm, respectful, and objective—even when stressed or frustrated.",
+      "No sarcasm, venting, ALL CAPS, or '??' / '!!'.",
+      "Read it aloud: if it sounds like a Discord DM, tighten the register.",
+      "Keep emotional reactions out of written records.",
     ],
   });
 
   addCard(s, {
-    x: 8.86,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.formal,
-    title: "Paragraph Structure",
+    x: 8.86, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Use of Formal Language",
     body: [
-      "One idea per short paragraph (2–4 sentences max).",
-      "P1: Purpose statement",
-      "P2: Key context or bullet list",
-      "P3: Specific next step / closing",
-      "Never send a 15-line wall of text.",
+      "Cut text-speak & slang ('u', 'cuz', 'tmrw', 'thx', 'lol', 'asap', 'gonna').",
+      "Expand contractions in formal requests ('cannot', 'I am', 'will not').",
+      "Upgrade verbs: 'get' -> 'receive', 'fix' -> 'resolve', 'need' -> 'require'.",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Ylias | TIME: 1:30]\n` +
-      `- Canvas terms covered: Conciseness, Active vs. Passive Voice, Paragraph Structure.\n` +
-      `- Common student myth: "Formal means long fancy words." Wrong! Formal means CLEAR and PRECISE.\n` +
-      `- Active vs. Passive tip: Active voice owns responsibility ('We updated the firewall'). Passive voice is actually useful when you don't want to point fingers ('An error was introduced during deployment').\n` +
-      `- Paragraph structure: think of three bite-sized blocks—Purpose, Details, Next Step.\n` +
-      `- HANDOFF: "Wout will show us how to finish an email cleanly so people actually reply."`
+    `[SPEAKER: Ylias | TIME: 0:10:30–0:13:00 (2:30)]\n` +
+      `- Canvas terms: Appropriate Salutations, Professional Tone, Use of Formal Language.\n` +
+      `- Belgian university nuance: even if Dutch classes feel informal in person, formal English emails to international clients, recruiters, or external jury members still expect 'Dear Prof. / Dr.' and expanded contractions.\n` +
+      `- Remind them: our Round 1 auto-scorer actually checks for slang & contractions!\n` +
+      `- HANDOFF: "Wout will now show how courtesy phrases and active vs. passive voice change how your message lands."`
   );
 }
 
 // ============================================================================
-// SLIDE 7 — FORMAL: CTA, FORMATTING, GRAMMAR & SIGNATURE (WOUT · 1.5 min)
-// Terms: Clear Call to Action, Proper Formatting, Grammar & Spelling, Email Signature
+// SLIDE 7 — FORMAL: POLITENESS & ACTIVE VS PASSIVE (WOUT · 0:13:00–0:15:30 · 2.5 min)
+// Terms: Politeness & Courtesy Phrases, Active vs. Passive Voice
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 1 · Formal Writing",
-    title: "Closing the Loop: CTA, Formatting, Grammar & Signature",
+    section: "Act 1 · Formal Writing (Terms 6–7 / 15)",
+    title: "Diplomacy & Clarity: Courtesy Phrases & Voice",
     speaker: "WOUT",
     accent: COLORS.formal,
     slideNum: 7,
+    timeTag: "0:13:00 – 0:15:30",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 5.78,
-    h: 2.3,
-    accent: COLORS.formal,
-    title: "Clear Call to Action (CTA)",
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, accent: COLORS.formal,
+    title: "Politeness & Courtesy Phrases",
     body: [
-      "Specify WHO should do WHAT and BY WHEN.",
-      "Weak: 'Let me know what you think whenever.'",
-      "Strong: 'Could you confirm by Thursday 12:00 if Friday's submission works?'",
+      "Command (harsh): 'Send me the updated slides by 5 PM.'",
+      "Modal request (polite): 'Could you please share the updated slides by 17:00?'",
+      "High-stakes ask: 'Would it be possible to schedule a brief 10-minute review?'",
+      "Gratitude: 'Thank you for your time and assistance.'",
+      "Avoid over-apologizing ('Sorry to bother you, I'm so stupid for asking...').",
     ],
   });
 
   addCard(s, {
-    x: 6.85,
-    y: 1.72,
-    w: 5.78,
-    h: 2.3,
-    accent: COLORS.formal,
-    title: "Proper Formatting (Line Breaks & Spacing)",
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, accent: COLORS.amber,
+    title: "Active vs. Passive Voice (Strategic Choice!)",
     body: [
-      "Use blank lines between greeting, paragraphs, and sign-off.",
-      "Convert 3+ questions or items into clean bullet points.",
-      "Whitespace makes your message scannable in 5 seconds.",
-    ],
-  });
-
-  addCard(s, {
-    x: 0.7,
-    y: 4.28,
-    w: 5.78,
-    h: 2.3,
-    accent: COLORS.formal,
-    title: "Grammar and Spelling",
-    body: [
-      "Typos quietly erode trust in formal communication.",
-      "Double-check recipient names, dates, and homophones (their/there/they're).",
-      "Always do one 15-second proofread before hitting Send.",
-    ],
-  });
-
-  addCard(s, {
-    x: 6.85,
-    y: 4.28,
-    w: 5.78,
-    h: 2.3,
-    accent: COLORS.formal,
-    title: "Email Signature",
-    body: [
-      "Formal closing ('Kind regards,' / 'Sincerely,') + full name.",
-      "Add context: Class group, Student ID, or job role.",
-      "Never leave default 'Sent from my iPhone' as your only sign-off.",
+      "ACTIVE = Clear ownership & energy (default 80% of the time):\n'Our team identified the firewall error and restored service at 14:30.'",
+      "PASSIVE = Diplomatic or process-focused (use intentionally):\n'An error was introduced during deployment' (avoids pointing fingers at one junior dev).",
+      "Bad passive (evasive): 'Mistakes were made and the database was wiped.'",
+      "Tip: Use active for your own actions; passive when softening bad news.",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Wout | TIME: 1:30]\n` +
-      `- Canvas terms covered: Clear Call to Action, Proper Formatting, Grammar and Spelling, Email Signature.\n` +
-      `- Emphasize Call to Action: if a reader finishes your email and thinks "Okay... what do you want me to do?", they'll mark it unread and forget it.\n` +
-      `- Signature tip for Thomas More students: always put your class/track or student ID under your name so lecturers don't have to hunt through 200 students in Canvas!\n` +
-      `- HANDOFF: "Now Ylias covers two real-world skills that separate pros from amateurs: speed and tact."`
+    `[SPEAKER: Wout | TIME: 0:13:00–0:15:30 (2:30)]\n` +
+      `- Canvas terms: Politeness & Courtesy Phrases, Active vs. Passive Voice.\n` +
+      `- Highlight the subtle power of modal verbs ('Could you', 'Would it be possible').\n` +
+      `- Explain the IT incident post-mortem trick: Active voice shows accountability when YOU fix something; Passive voice avoids publicly blaming a colleague in a client email.\n` +
+      `- HANDOFF: "Next, Ylias covers keeping emails short, structured, and easy to scan."`
   );
 }
 
 // ============================================================================
-// SLIDE 8 — FORMAL: PROMPT RESPONSES & TACT (YLIAS · 1.5 min)
+// SLIDE 8 — FORMAL: CONCISENESS, PARAGRAPHS & FORMATTING (YLIAS · 0:15:30–0:18:00 · 2.5 min)
+// Terms: Conciseness, Paragraph Structure, Proper Formatting (line breaks, spacing)
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Act 1 · Formal Writing (Terms 8–10 / 15)",
+    title: "Scannable Writing: Conciseness, Paragraphs & Spacing",
+    speaker: "YLIAS",
+    accent: COLORS.formal,
+    slideNum: 8,
+    timeTag: "0:15:30 – 0:18:00",
+  });
+
+  addCard(s, {
+    x: 0.7, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Conciseness (Cut Filler)",
+    body: [
+      "'Due to the fact that' -> 'Because'",
+      "'In order to be able to' -> 'To'",
+      "'At this point in time' -> 'Currently'",
+      "'Please do not hesitate to' -> 'Feel free to'",
+      "Formal does NOT mean bloated—clarity beats word count.",
+    ],
+  });
+
+  addCard(s, {
+    x: 4.78, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Paragraph Structure",
+    body: [
+      "1 idea = 1 short paragraph (2–4 sentences max).",
+      "P1: Purpose statement (why you're writing).",
+      "P2: Context / bullet points.",
+      "P3: Specific Call to Action + closing.",
+      "Never trap 3 different questions in one giant block.",
+    ],
+  });
+
+  addCard(s, {
+    x: 8.86, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Proper Formatting",
+    body: [
+      "Always leave blank lines between greeting, paragraphs, and signature.",
+      "Use bullet points whenever listing 3+ items, dates, or deliverables.",
+      "Bold key deadlines sparingly so busy readers spot them in 3 seconds.",
+    ],
+  });
+
+  s.addNotes(
+    `[SPEAKER: Ylias | TIME: 0:15:30–0:18:00 (2:30)]\n` +
+      `- Canvas terms: Conciseness, Paragraph Structure, Proper Formatting (line breaks, spacing).\n` +
+      `- Quick interactive prompt: read 'Due to the fact that the server was restarted by our team, downtime was experienced' and ask the class how to cut it in half -> 'Because our team restarted the server, users experienced downtime.'\n` +
+      `- Point out how visual whitespace makes readers WANT to reply.\n` +
+      `- HANDOFF: "Wout shows how to close the loop so your email actually gets an answer."`
+  );
+}
+
+// ============================================================================
+// SLIDE 9 — FORMAL: CTA, GRAMMAR & SIGNATURE (WOUT · 0:18:00–0:20:30 · 2.5 min)
+// Terms: Clear Call to Action, Grammar and Spelling, Email Signature
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Act 1 · Formal Writing (Terms 11–13 / 15)",
+    title: "Closing Strong: Call to Action, Grammar & Signature",
+    speaker: "WOUT",
+    accent: COLORS.formal,
+    slideNum: 9,
+    timeTag: "0:18:00 – 0:20:30",
+  });
+
+  addCard(s, {
+    x: 0.7, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Clear Call to Action (CTA)",
+    body: [
+      "Spell out WHO does WHAT and BY WHEN.",
+      "Weak: 'Let me know what you think whenever.'",
+      "Strong: 'Could you confirm by Thursday at 12:00 whether submitting on Friday at 23:59 is acceptable?'",
+      "Propose concrete options instead of leaving an open-ended puzzle.",
+    ],
+  });
+
+  addCard(s, {
+    x: 4.78, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Grammar & Spelling",
+    body: [
+      "One sloppy typo can tank an internship email.",
+      "Top traps: their/there/they're, your/you're, its/it's, lowercase 'i'.",
+      "Always verify spelling of the recipient's name and exact dates/times.",
+      "15-second rule: re-read from bottom to top before clicking Send.",
+    ],
+  });
+
+  addCard(s, {
+    x: 8.86, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "Email Signature",
+    body: [
+      "Formal closing ('Kind regards,' / 'Sincerely,') + blank/next line + full name.",
+      "Add identifying context:\nWout De Smet\n2ITF Cloud & Cybersecurity | r0912345",
+      "Turn off 'Sent from my iPhone'—it signals rushed writing.",
+    ],
+  });
+
+  s.addNotes(
+    `[SPEAKER: Wout | TIME: 0:18:00–0:20:30 (2:30)]\n` +
+      `- Canvas terms: Clear Call to Action, Grammar and Spelling, Email Signature.\n` +
+      `- Explain why 'whenever you have time' kills response rates—giving two specific time slots ('Thursday 14:00 or Friday 10:00') gets a 1-word 'Thursday works!' reply in 2 minutes.\n` +
+      `- Remind students to add their class group / student ID to their university signature.\n` +
+      `- HANDOFF: "Now Ylias covers the final two Formal terms—speed and handling tough conversations with tact."`
+  );
+}
+
+// ============================================================================
+// SLIDE 10 — FORMAL: PROMPT RESPONSES & TACT (YLIAS · 0:20:30–0:23:00 · 2.5 min)
 // Terms: Responding Promptly and Appropriately, Handling Sensitive Topics with Tact
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 1 · Formal Writing",
-    title: "Professional Etiquette: Speed & Tact",
+    section: "Act 1 · Formal Writing (Terms 14–15 / 15)",
+    title: "Workplace Etiquette: Prompt Replies & Tact",
     speaker: "YLIAS",
     accent: COLORS.formal,
-    slideNum: 8,
+    slideNum: 10,
+    timeTag: "0:20:30 – 0:23:00",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 5.75,
-    h: 4.85,
-    accent: COLORS.formal,
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, accent: COLORS.formal,
     title: "Responding Promptly & Appropriately",
     body: [
-      "Aim to reply within 24–48 business hours.",
-      "Need more time? Send a 2-sentence holding reply:",
-      "\"Thank you for your email. I am checking the server logs and will send a full update by tomorrow at 16:00.\"",
-      "Match the thread context—reply-all only when everyone truly needs it.",
-      "Radio silence causes more friction than saying 'I need 24 hours'.",
+      "Target window: 24–48 business hours.",
+      "Can't finish the full answer yet? Send a 2-sentence HOLDING REPLY:",
+      "\"Thank you for your email. I am investigating the firewall logs now and will send a complete report by Thursday at 15:00.\"",
+      "Use Reply vs. Reply-All thoughtfully—don't spam 30 people with 'Thanks!'",
+      "Radio silence creates anxiety; setting an ETA builds instant trust.",
     ],
   });
 
   addCard(s, {
-    x: 6.85,
-    y: 1.72,
-    w: 5.78,
-    h: 4.85,
-    accent: COLORS.amber,
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, accent: COLORS.amber,
     title: "Handling Sensitive Topics with Tact",
     body: [
-      "Focus on objective facts & shared goals—not personal blame.",
-      "Use neutral 'I noticed' statements instead of 'You always...'",
-      "Example (missed group deadline):",
-      "\"I noticed the API module is still open and submission is in 48 hours. Are there blockers we can tackle together today?\"",
-      "Rule: If you're angry, draft it, wait 15 minutes, then soften it.",
+      "Scenario: A teammate missed two deadlines before Friday's demo.",
+      "Hostile (backfires): 'You ALWAYS drop the ball! Fix it tonight or we're telling the prof.'",
+      "Tactful (gets results): 'Hi Jordan, I noticed the API module is still open and our demo is in 48 hours. Are you hitting any blockers? Let's do a 10-min sync at 17:00 to divide what's left.'",
+      "Formula: Neutral Observation + Shared Impact + Blocker Check + Concrete Next Step.",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Ylias | TIME: 1:30]\n` +
-      `- Canvas terms covered: Responding Promptly and Appropriately, Handling Sensitive Topics with Tact.\n` +
-      `- Holding reply trick: students often wait 4 days to reply because they haven't finished the task yet. A 20-second acknowledgment shows total reliability.\n` +
-      `- Tact in group projects: attacking a teammate makes them defensive. Naming the shared deadline + asking about blockers gets the code shipped.\n` +
-      `- HANDOFF: "Let's put all 15 Formal Writing rules together—Wout has a before-and-after makeover."`
+    `[SPEAKER: Ylias | TIME: 0:20:30–0:23:00 (2:30)]\n` +
+      `- Canvas terms: Responding Promptly and Appropriately, Handling Sensitive Topics with Tact.\n` +
+      `- Stress the 4-part Tact Formula on the right—students will literally use this exact formula in Round 1 Task B in 5 minutes!\n` +
+      `- Ask the class: "Which message actually gets Jordan to push code tonight—the threat or the 10-minute sync?"\n` +
+      `- HANDOFF: "Before we launch Round 1 on the website, Wout has a quick live Before/After dissection."`
   );
 }
 
 // ============================================================================
-// SLIDE 9 — FORMAL WRITING MAKEOVER EXAMPLE (WOUT · 1.5 min)
+// SLIDE 11 — LIVE EMAIL MAKEOVER (WOUT · 0:23:00–0:26:00 · 3.0 min)
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 1 · Formal Writing in Action",
-    title: "Formal Email Makeover: Before vs. After",
+    section: "Act 1 · Live Synthesis",
+    title: "Live Makeover: Applying All 15 Formal Rules",
     speaker: "WOUT",
     accent: COLORS.formal,
-    slideNum: 9,
+    slideNum: 11,
+    timeTag: "0:23:00 – 0:26:00",
   });
 
-  // BEFORE box
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 0.7,
-    y: 1.72,
-    w: 5.65,
-    h: 4.9,
-    fill: { color: COLORS.roseSoft },
-    line: { color: "FECDD3", width: 1.2 },
-    rectRadius: 0.14,
+    x: 0.7, y: 1.68, w: 5.65, h: 4.9, fill: { color: COLORS.roseSoft }, line: { color: "FECDD3", width: 1.2 }, rectRadius: 0.14,
   });
   s.addText("BEFORE — INFORMAL & VAGUE", {
-    x: 0.95,
-    y: 1.92,
-    w: 5.1,
-    h: 0.35,
-    fontFace: FONT_BODY,
-    fontSize: 11,
-    bold: true,
-    color: COLORS.rose,
+    x: 0.95, y: 1.9, w: 5.1, h: 0.32, fontFace: FONT_BODY, fontSize: 11, bold: true, color: COLORS.rose,
   });
   s.addText(
     "Subject: URGENT!!!\n\nhey prof,\nme and my group cant demo our project tmrw cuz our docker server crashed lol. can we move it?? thx\n- Sent from my iPhone",
-    {
-      x: 0.95,
-      y: 2.38,
-      w: 5.15,
-      h: 2.6,
-      fontFace: "Consolas",
-      fontSize: 12.5,
-      color: "881337",
-    }
+    { x: 0.95, y: 2.35, w: 5.15, h: 2.6, fontFace: "Consolas", fontSize: 12.5, color: "881337" }
   );
   s.addText(
     "Missing: Clear subject · Proper salutation · Formal register · Specific new slot · Full signature",
-    {
-      x: 0.95,
-      y: 5.6,
-      w: 5.15,
-      h: 0.8,
-      fontFace: FONT_BODY,
-      fontSize: 11.5,
-      bold: true,
-      color: COLORS.rose,
-    }
+    { x: 0.95, y: 5.55, w: 5.15, h: 0.8, fontFace: FONT_BODY, fontSize: 11.5, bold: true, color: COLORS.rose }
   );
 
-  // AFTER box
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 6.95,
-    y: 1.72,
-    w: 5.68,
-    h: 4.9,
-    fill: { color: COLORS.greenSoft },
-    line: { color: "A7F3D0", width: 1.2 },
-    rectRadius: 0.14,
+    x: 6.95, y: 1.68, w: 5.68, h: 4.9, fill: { color: COLORS.greenSoft }, line: { color: "A7F3D0", width: 1.2 }, rectRadius: 0.14,
   });
   s.addText("AFTER — CLEAR, FORMAL & ACTIONABLE", {
-    x: 7.2,
-    y: 1.92,
-    w: 5.1,
-    h: 0.35,
-    fontFace: FONT_BODY,
-    fontSize: 11,
-    bold: true,
-    color: COLORS.green,
+    x: 7.2, y: 1.9, w: 5.1, h: 0.32, fontFace: FONT_BODY, fontSize: 11, bold: true, color: COLORS.green,
   });
   s.addText(
     "Subject: Request to Reschedule Demo — Cloud Project (Group 4)\n\nDear Prof. Peeters,\n\nI am writing to request moving our Group 4 demo from tomorrow to Thursday. An unexpected container host failure disrupted our staging environment, and we are currently restoring the backup.\n\nWould Thursday at 14:00 or 15:30 work for you? We apologize for the short notice and appreciate your flexibility.\n\nKind regards,\nWout De Smet · 2ITF Cloud & Cybersecurity",
-    {
-      x: 7.2,
-      y: 2.35,
-      w: 5.2,
-      h: 4.1,
-      fontFace: FONT_BODY,
-      fontSize: 12.2,
-      color: "064E3B",
-    }
+    { x: 7.2, y: 2.32, w: 5.2, h: 4.1, fontFace: FONT_BODY, fontSize: 12.2, color: "064E3B" }
   );
 
   s.addNotes(
-    `[SPEAKER: Wout | TIME: 1:30]\n` +
-      `- Walk the class through the makeover quickly—point out 5 concrete upgrades: specific subject, 'Dear Prof.', purpose in sentence 1, proposed Thursday time slots (clear CTA), and full signature.\n` +
-      `- Foreshadow the activity: "Remember this structure—you'll be doing a similar email makeover live in a few minutes!"\n` +
-      `- HANDOFF: "That wraps up Formal Writing. Now let's switch gears to Part 2: Academic Writing with Ylias."`
+    `[SPEAKER: Wout | TIME: 0:23:00–0:26:00 (3:00)]\n` +
+      `- Give the class 30 seconds to call out upgrades between Before and After: specific subject, 'Dear Prof.', purpose in line 1, active/accountable explanation, proposed Thursday slots (CTA), clean spacing, full signature.\n` +
+      `- Now transition directly into Round 1 on the live website!\n` +
+      `- HANDOFF: "Laptops & phones out! Let's launch Workshop Round 1 together."`
   );
 }
 
 // ============================================================================
-// SLIDE 10 — PART 2 ACADEMIC: FOUNDATIONS (YLIAS · 1.5 min)
-// Terms: Research Question / Hypothesis, Thesis Statement, Structure (Intro, Body, Conclusion)
+// SLIDE 12 — WORKSHOP ROUND 1: FORMAL LAB + DEBRIEF (JOINT · 0:26–0:41 · 15.0 min)
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 2 · Academic Writing",
-    title: "Academic Foundations: Question, Thesis & Structure",
+    section: "Workshop Round 1 · Live Website Activity",
+    title: "Round 1: Formal Writing Challenge (50 Points)",
+    speaker: "YLIAS & WOUT",
+    accent: COLORS.amber,
+    slideNum: 12,
+    timeTag: "0:26 – 0:41 (10m Lab + 5m Debrief)",
+  });
+
+  addCard(s, {
+    x: 0.7, y: 1.68, w: 6.65, h: 4.9, accent: COLORS.formal,
+    title: "Your Mission — Round 1 Only (~10 Minutes)",
+    body: [
+      "1. Scan the QR code (or visit formal-academic-writing.vercel.app).",
+      "2. Enter your name/nickname + Session Code: CLASS1.",
+      "3. Complete Section 1A: 8 Formal Quiz Scenarios (24 pts).",
+      "4. Complete Section 1B: Task A Email Makeover (16 pts) + Task B Tactful Team Message (10 pts).",
+      "5. Hit 'Submit Round 1 · Formal (50 pts)' — stop there! (Save Round 2 for after the break.)",
+      "We'll review live class results & anonymous writing highlights together in 10 minutes!",
+    ],
+  });
+
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 7.68, y: 1.68, w: 4.95, h: 4.9, fill: { color: COLORS.slateDark }, line: { color: COLORS.slateDark, width: 1 }, rectRadius: 0.16,
+  });
+  s.addText("SCAN TO JOIN ROUND 1", {
+    x: 7.95, y: 1.98, w: 4.4, h: 0.35, align: "center", fontFace: FONT_BODY, fontSize: 11.5, bold: true, color: "FCD34D", charSpacing: 1.5,
+  });
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 8.86, y: 2.48, w: 2.6, h: 2.6, fill: { color: COLORS.white }, line: { color: COLORS.white, width: 1 }, rectRadius: 0.14,
+  });
+  s.addImage({ data: qrDataUrl, x: 9.01, y: 2.63, w: 2.3, h: 2.3 });
+  s.addText("Session Code: CLASS1", {
+    x: 7.95, y: 5.26, w: 4.4, h: 0.38, align: "center", fontFace: "Consolas", fontSize: 16.5, bold: true, color: COLORS.white,
+  });
+  s.addText("formal-academic-writing.vercel.app", {
+    x: 7.95, y: 5.76, w: 4.4, h: 0.36, align: "center", fontFace: "Consolas", fontSize: 11.8, bold: true, color: "93C5FD",
+  });
+
+  s.addNotes(
+    `[SPEAKERS: Ylias & Wout | TIME: 0:26–0:41 (15:00 total: 10m lab + 5m live debrief)]\n` +
+      `- PROJECTOR MOVE: Switch to https://formal-academic-writing.vercel.app/dashboard and start the built-in '10m Lab' countdown timer!\n` +
+      `- Walk around the room answering questions while watching Round 1 submissions stream in.\n` +
+      `- AT MINUTE 0:36 (5-MIN LIVE DEBRIEF ON /dashboard):\n` +
+      `  * YLIAS: Review the Round 1 Formal average & the 1–2 lowest-accuracy questions in Q1–Q8.\n` +
+      `  * WOUT: Toggle 'Hide Names', open 'Writing Lab Spotlight -> Round 1 · Formal', and highlight 1 strong Email Makeover + 1 great Tactful Message!\n` +
+      `- Remind students their browser auto-saves their session—leave the tab open for Round 2.`
+  );
+}
+
+// ============================================================================
+// SLIDE 13 — 5-MINUTE STRETCH BREAK (JOINT · 0:41–0:46 · 5.0 min)
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  s.background = { color: COLORS.slateDark };
+  s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.333, h: 0.14, fill: { color: COLORS.academic }, line: { color: COLORS.academic, width: 0 } });
+
+  s.addText("MID-LECTURE RESET", {
+    x: 1.0, y: 2.0, w: 11.3, h: 0.4, align: "center", fontFace: FONT_BODY, fontSize: 13, bold: true, color: "5EEAD4", charSpacing: 2.5,
+  });
+  s.addText("5-Minute Stretch Break", {
+    x: 1.0, y: 2.55, w: 11.3, h: 1.1, align: "center", fontFace: FONT_HEAD, fontSize: 48, bold: true, color: COLORS.white,
+  });
+  s.addText(
+    "Grab water, stretch, and keep your workshop tab open.\nComing up next: Act 2 — Academic Writing, Critical Analysis & APA 7th!",
+    { x: 1.5, y: 3.9, w: 10.3, h: 1.1, align: "center", fontFace: FONT_BODY, fontSize: 19, color: "CBD5E1" }
+  );
+  s.addText("Tip: Switch to /dashboard and hit '5m Break' on the projector timer", {
+    x: 1.5, y: 5.7, w: 10.3, h: 0.4, align: "center", fontFace: "Consolas", fontSize: 12, color: "94A3B8",
+  });
+
+  s.addNotes(
+    `[SPEAKERS: Ylias & Wout | TIME: 0:41–0:46 (5:00)]\n` +
+      `- Short 5-minute reset keeps energy high for the second half of a 90-minute block.\n` +
+      `- Optional: put the '/dashboard' 5-minute countdown timer on screen so everyone sees when Act 2 starts.\n` +
+      `- AT 0:46: Bring everyone back; Ylias starts Act 2 (Slide 14).`
+  );
+}
+
+// ============================================================================
+// SLIDE 14 — ACADEMIC: RQ, HYPOTHESIS & THESIS (YLIAS · 0:46–0:49 · 3.0 min)
+// Terms: Research Question / Hypothesis, Thesis Statement
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Act 2 · Academic Writing (Terms 1–2 / 15)",
+    title: "Starting Strong: Research Question, Hypothesis & Thesis",
     speaker: "YLIAS",
     accent: COLORS.academic,
-    slideNum: 10,
+    slideNum: 14,
+    timeTag: "0:46 – 0:49",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
-    title: "Research Question & Hypothesis",
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, accent: COLORS.academic,
+    title: "Research Question (RQ) & Hypothesis",
     body: [
-      "RQ defines the focused, researchable problem you investigate.",
-      "Hypothesis = testable prediction in empirical studies.",
-      "Weak: 'Is MFA good?'",
-      "Strong: 'To what extent do FIDO2 hardware keys reduce student phishing compromises compared to SMS MFA?'",
+      "RQ = A focused, researchable, open-ended question guiding your investigation.",
+      "Hypothesis (H1) = A testable prediction (common in empirical/quantitative studies).",
+      "Weak RQ: 'Is AI good for programmers?' (too broad, yes/no).",
+      "Strong RQ: 'To what extent does CI/CD static analysis reduce critical OWASP flaws in student web projects?'",
+      "Strong H1: 'Automated SAST reduces high-severity findings by at least 25%.'",
     ],
   });
 
   addCard(s, {
-    x: 4.78,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, accent: COLORS.academic,
     title: "Thesis Statement",
     body: [
-      "Your central, ARGUABLE claim—usually closing the introduction.",
-      "Not a topic announcement ('This paper is about...') and not an obvious fact.",
-      "Test: Could an informed expert reasonably debate your claim?",
-    ],
-  });
-
-  addCard(s, {
-    x: 8.86,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
-    title: "Core Structure (IBC)",
-    body: [
-      "Introduction: Broad context -> research gap -> thesis statement.",
-      "Body: One focused claim per paragraph (Point -> Evidence -> Analysis -> Link).",
-      "Conclusion: Synthesize findings & implications (no brand-new data!).",
+      "Your central, ARGUABLE claim—typically the final sentence of your Introduction.",
+      "NOT a topic announcement ('This paper discusses cybersecurity').",
+      "NOT an undisputed fact ('Many people use passwords').",
+      "Strong Thesis: 'Mandatory hardware-key MFA reduces university phishing takeovers significantly more than SMS verification, justifying its higher upfront cost.'",
+      "Litmus test: Could an expert reasonably argue the opposite?",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Ylias | TIME: 1:30]\n` +
-      `- Canvas terms covered: Research Question / Hypothesis, Thesis Statement, Structure (Introduction, Body, Conclusion).\n` +
-      `- Analogy: The Research Question is your destination on GPS; the Thesis Statement is your argued route; Intro-Body-Conclusion is the highway structure.\n` +
-      `- Emphasize the biggest thesis mistake: writing "In this essay I will talk about X." That's a table of contents, not a thesis!\n` +
-      `- HANDOFF: "Once you have a question and thesis, you need scholarly backing—Wout covers Literature Reviews, Citations, and Plagiarism."`
+    `[SPEAKER: Ylias | TIME: 0:46–0:49 (3:00)]\n` +
+      `- Canvas terms: Research Question / Hypothesis, Thesis Statement.\n` +
+      `- Analogy: RQ is the GPS destination; Thesis is the route you defend with evidence.\n` +
+      `- Point out how relevant this is for their upcoming bachelor thesis proposal!\n` +
+      `- HANDOFF: "Let's test the room right now—Wout has a quick 3-round Thesis Clinic."`
   );
 }
 
 // ============================================================================
-// SLIDE 11 — ACADEMIC: LIT REVIEW, EVIDENCE, PARAPHRASING & PLAGIARISM (WOUT · 2.0 min)
-// Terms: Literature Review, Use of Evidence & Citations, Paraphrasing vs. Quoting, Avoiding Plagiarism
+// SLIDE 15 — LIVE CLASS POLL: THESIS CLINIC (WOUT · 0:49–0:51:30 · 2.5 min)
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 2 · Academic Writing",
-    title: "Research Integrity: Literature, Paraphrasing & Plagiarism",
+    section: "Act 2 · Quick Class Vote",
+    title: "Thesis Clinic: Weak, Fact, or Arguable Thesis?",
     speaker: "WOUT",
-    accent: COLORS.academic,
-    slideNum: 11,
+    accent: COLORS.amber,
+    slideNum: 15,
+    timeTag: "0:49 – 0:51:30",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 5.78,
-    h: 2.32,
-    accent: COLORS.academic,
-    title: "Literature Review",
+    x: 0.7, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.rose,
+    title: "Candidate A",
     body: [
-      "NOT a laundry list ('Author A said X. Author B said Y.').",
-      "Synthesize studies by theme, compare methods, and spotlight the research GAP your work fills.",
+      "\"In this paper, I will explore cloud computing and container security in small companies.\"",
+      "Ask the class: Strong or Weak?",
+      "Verdict: WEAK — just a topic announcement ('table of contents'), makes zero claim!",
     ],
   });
 
   addCard(s, {
-    x: 6.85,
-    y: 1.72,
-    w: 5.78,
-    h: 2.32,
-    accent: COLORS.academic,
-    title: "Use of Evidence & Citations",
+    x: 4.78, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.amber,
+    title: "Candidate B",
     body: [
-      "Back every non-obvious claim with peer-reviewed studies, benchmarks, or official datasets.",
-      "Uncited claim = personal opinion, not academic argument.",
+      "\"Ransomware attacks have increased dramatically across European hospitals since 2020.\"",
+      "Ask the class: Strong or Weak?",
+      "Verdict: FACT — great opening hook for your intro, NOT an arguable thesis!",
     ],
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 4.28,
-    w: 5.78,
-    h: 2.32,
-    accent: COLORS.academic,
-    title: "Paraphrasing vs. Quoting",
+    x: 8.86, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.green,
+    title: "Candidate C",
     body: [
-      "Paraphrase (~85% of the time): Restate ideas in your own syntax + STILL cite!",
-      "Quote sparingly: Exact wording in quotation marks + page number when phrasing is iconic or technical.",
-    ],
-  });
-
-  addCard(s, {
-    x: 6.85,
-    y: 4.28,
-    w: 5.78,
-    h: 2.32,
-    accent: COLORS.rose,
-    title: "Avoiding Plagiarism",
-    body: [
-      "Beware 'patchwriting': swapping 3 words with synonyms while keeping the original sentence skeleton.",
-      "Pro tip: Close the paper, explain the idea in your own words, then add the citation.",
+      "\"Zero-trust micro-segmentation limits hospital ransomware spread more effectively than perimeter firewalls, even under tight IT budgets.\"",
+      "Ask the class: Strong or Weak?",
+      "Verdict: STRONG THESIS — specific, scoped, debatable, and provable with evidence!",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Wout | TIME: 2:00]\n` +
-      `- Canvas terms covered: Literature Review, Use of Evidence & Citations, Paraphrasing vs. Quoting, Avoiding Plagiarism.\n` +
-      `- Call out 'patchwriting' specifically—it's the #1 accidental plagiarism trap in university papers (and it shows up in our quiz!).\n` +
-      `- Remind everyone: paraphrasing STILL requires a citation. You are citing the IDEA, not just exact words.\n` +
-      `- HANDOFF: "Now Ylias will show how to glue all that research together so your paper actually reads smoothly."`
+    `[SPEAKER: Wout | TIME: 0:49–0:51:30 (2:30)]\n` +
+      `- Quick show-of-hands vote on A, B, and C! Takes 2 minutes and locks the concept into everyone's brain.\n` +
+      `- Ask one volunteer: "How would you turn Candidate A into a real thesis?"\n` +
+      `- HANDOFF: "Once you have a sharp thesis, how do you build the whole paper around it? Over to Ylias."`
   );
 }
 
 // ============================================================================
-// SLIDE 12 — ACADEMIC: VOICE, FLOW & TRANSITIONS (YLIAS · 1.5 min)
+// SLIDE 16 — ACADEMIC: STRUCTURE & LITERATURE REVIEW (YLIAS · 0:51:30–0:54:30 · 3.0 min)
+// Terms: Structure (Intro, Body, Conclusion), Literature Review
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Act 2 · Academic Writing (Terms 3–4 / 15)",
+    title: "Architecture of a Paper: Structure & Literature Review",
+    speaker: "YLIAS",
+    accent: COLORS.academic,
+    slideNum: 16,
+    timeTag: "0:51:30 – 0:54:30",
+  });
+
+  addCard(s, {
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, accent: COLORS.academic,
+    title: "Structure: Intro, Body & Conclusion",
+    body: [
+      "INTRODUCTION (Funnel): Broad context -> specific problem/gap -> RQ & Thesis.",
+      "BODY (PEEL Paragraphs):\n• Point (topic sentence)\n• Evidence (data / citation)\n• Explanation (critical analysis)\n• Link (bridge to thesis / next paragraph)",
+      "CONCLUSION (Reverse Funnel): Synthesize answer -> limitations -> broader implications (NO brand-new data!).",
+    ],
+  });
+
+  addCard(s, {
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, accent: COLORS.academic,
+    title: "Literature Review (Synthesize, Don't List!)",
+    body: [
+      "Weak ('Laundry List'): 'Smith (2022) found X. Patel (2023) found Y. Kim (2024) found Z.'",
+      "Strong (Synthesis): 'While Smith (2022) and Patel (2023) confirm automated triage speeds up detection, neither evaluates memory limits on IoT edge devices—the exact gap this study addresses.'",
+      "Organize by THEME, METHOD, or DEBATE—not one paragraph per article.",
+      "Goal: Prove you know the field and expose the gap your work fills.",
+    ],
+  });
+
+  s.addNotes(
+    `[SPEAKER: Ylias | TIME: 0:51:30–0:54:30 (3:00)]\n` +
+      `- Canvas terms: Structure (Introduction, Body, Conclusion), Literature Review.\n` +
+      `- Emphasize PEEL paragraphs: if every body paragraph has a clear Point + Evidence + Explanation + Link, your paper practically grades itself.\n` +
+      `- Call out the 'Laundry List' Literature Review trap—lecturers hate isolated summary paragraphs that never talk to each other.\n` +
+      `- HANDOFF: "Now Wout covers Evidence, Paraphrasing vs. Quoting, and how to dodge accidental plagiarism."`
+  );
+}
+
+// ============================================================================
+// SLIDE 17 — ACADEMIC: EVIDENCE, PARAPHRASING & PLAGIARISM (WOUT · 0:54:30–0:57:30 · 3.0 min)
+// Terms: Use of Evidence & Citations, Paraphrasing vs. Quoting, Avoiding Plagiarism
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Act 2 · Academic Writing (Terms 5–7 / 15)",
+    title: "Research Integrity: Evidence, Paraphrasing & Plagiarism",
+    speaker: "WOUT",
+    accent: COLORS.academic,
+    slideNum: 17,
+    timeTag: "0:54:30 – 0:57:30",
+  });
+
+  addCard(s, {
+    x: 0.7, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.academic,
+    title: "Use of Evidence & Citations",
+    body: [
+      "Every non-obvious claim needs credible backing (peer-reviewed papers, NIST/OWASP, empirical datasets).",
+      "Weak: 'Most breaches happen because staff are careless.'",
+      "Strong: 'Human-element incidents accounted for 68% of recorded breaches (Verizon, 2024).'",
+      "Uncited claim = personal opinion.",
+    ],
+  });
+
+  addCard(s, {
+    x: 4.78, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.academic,
+    title: "Paraphrasing vs. Quoting",
+    body: [
+      "PARAPHRASE (~85% of the time): Rebuild the idea in your own sentence structure & words—AND STILL CITE!",
+      "QUOTE sparingly: Only when exact wording or a technical definition matters (use \"...\" + page #).",
+      "Pro trick: Read the source, close the tab, write it from memory, then add the citation.",
+    ],
+  });
+
+  addCard(s, {
+    x: 8.86, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.rose,
+    title: "Avoiding Plagiarism",
+    body: [
+      "Copy-paste without quotes = plagiarism (even WITH a citation!).",
+      "PATCHWRITING = keeping the original sentence skeleton and swapping 3 synonyms—STILL plagiarism!",
+      "Also avoid uncredited AI text, uncredited code/figures, and self-plagiarism.",
+      "Rule: Cite every borrowed idea, number, or chart.",
+    ],
+  });
+
+  s.addNotes(
+    `[SPEAKER: Wout | TIME: 0:54:30–0:57:30 (3:00)]\n` +
+      `- Canvas terms: Use of Evidence & Citations, Paraphrasing vs. Quoting, Avoiding Plagiarism.\n` +
+      `- Pause on PATCHWRITING for 30 seconds: most students don't realize swapping 'rapidly' -> 'fast' and 'frequently' -> 'commonly' is still flagged as plagiarism!\n` +
+      `- Hint: "We put a sneaky patchwriting trap in Round 2 Question 12—watch out for it!"\n` +
+      `- HANDOFF: "Ylias will now show how to polish your academic voice and glue paragraphs together smoothly."`
+  );
+}
+
+// ============================================================================
+// SLIDE 18 — ACADEMIC: TONE, FLOW & TRANSITIONS (YLIAS · 0:57:30–1:00:00 · 2.5 min)
 // Terms: Formal Academic Tone, Logical Flow & Coherence, Transition Sentences
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 2 · Academic Writing",
+    section: "Act 2 · Academic Writing (Terms 8–10 / 15)",
     title: "Academic Voice, Coherence & Transition Sentences",
     speaker: "YLIAS",
     accent: COLORS.academic,
-    slideNum: 12,
+    slideNum: 18,
+    timeTag: "0:57:30 – 1:00:00",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
+    x: 0.7, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.academic,
     title: "Formal Academic Tone",
     body: [
-      "Objective, precise, and free from hype ('obviously', 'awesome', 'proves forever').",
-      "Use cautious hedging: 'suggests', 'indicates', 'appears to'.",
-      "Avoid contractions and casual first-person opinions ('I think...').",
+      "Objective, precise, and calm—ban hype ('obviously', 'awesome', 'proves forever').",
+      "Use academic HEDGING: 'suggests', 'indicates', 'appears to', 'may'.",
+      "Avoid contractions and 'I think / in my opinion'.",
+      "Refer to researchers by SURNAME only ('Vermeer (2024)', never 'Sarah says').",
     ],
   });
 
   addCard(s, {
-    x: 4.78,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
+    x: 4.78, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.academic,
     title: "Logical Flow & Coherence",
     body: [
-      "Order ideas deliberately: general -> specific, problem -> solution, or claim -> counter-claim.",
-      "Given-before-new: start sentences with a known thread before introducing new info.",
-      "Test: Read only your topic sentences—do they tell a coherent story?",
+      "Given-before-new: anchor the start of each sentence to a concept the reader already saw.",
+      "Keep one logical progression: general -> specific, problem -> solution, or pros -> cons.",
+      "Self-check: Read ONLY your topic sentences—do they tell the whole story?",
     ],
   });
 
   addCard(s, {
-    x: 8.86,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
+    x: 8.86, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.academic,
     title: "Transition Sentences",
     body: [
-      "Signpost the exact relationship between paragraphs:",
-      "Contrast: 'However', 'Despite these gains...'",
-      "Cause/Effect: 'Consequently', 'Therefore'",
-      "Extension: 'Building on this finding...'",
+      "Signpost exact logical relationships between paragraphs:",
+      "• Contrast: 'Despite these cost efficiencies, serverless adds cold-start latency...'",
+      "• Consequence: 'Consequently, organizations must weigh...'",
+      "• Extension: 'Building on this finding...'",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Ylias | TIME: 1:30]\n` +
-      `- Canvas terms covered: Formal Academic Tone, Logical Flow & Coherence, Transition Sentences.\n` +
-      `- Explain academic 'hedging': science rarely proves anything 100% forever—words like 'indicates' and 'suggests' sound MORE credible, not weaker.\n` +
-      `- Give a concrete transition example: "While serverless cuts idle costs, cold-start latency can degrade real-time UX." One sentence links the old paragraph to the new one.\n` +
-      `- HANDOFF: "Next up, Wout covers the single biggest grade-booster in higher education: Critical Analysis and Data."`
+    `[SPEAKER: Ylias | TIME: 0:57:30–1:00:00 (2:30)]\n` +
+      `- Canvas terms: Formal Academic Tone, Logical Flow & Coherence, Transition Sentences.\n` +
+      `- Highlight 'Hedging': students think 'proves' sounds smarter than 'suggests', when in reality scientists trust cautious, calibrated language way more.\n` +
+      `- Highlight 'Vermeer (2024)' vs 'Sarah says'—key detail for Round 2 Task C!\n` +
+      `- HANDOFF: "Next, Wout tackles the #1 difference between a 10/20 paper and an 18/20 paper: Critical Analysis."`
   );
 }
 
 // ============================================================================
-// SLIDE 13 — ACADEMIC: ARGUMENT, CRITICAL ANALYSIS & DATA (WOUT · 2.0 min)
-// Terms: Argument Development, Critical Analysis vs. Summary, Data Presentation (Tables & Graphs)
+// SLIDE 19 — ACADEMIC: ARGUMENT & CRITICAL ANALYSIS (WOUT · 1:00–1:03 · 3.0 min)
+// Terms: Argument Development, Critical Analysis vs. Summary
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 2 · Academic Writing",
-    title: "Thinking Critically: Arguments, Analysis & Data",
+    section: "Act 2 · Academic Writing (Terms 11–12 / 15)",
+    title: "From Summary to High Marks: Arguments & Critical Analysis",
     speaker: "WOUT",
     accent: COLORS.academic,
-    slideNum: 13,
+    slideNum: 19,
+    timeTag: "1:00 – 1:03",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, accent: COLORS.academic,
     title: "Argument Development",
     body: [
-      "Follow Claim -> Evidence -> Reasoning (Warrant).",
-      "Address the strongest counterargument honestly—don't cherry-pick only friendly sources.",
-      "Acknowledge scope & boundary conditions.",
+      "3-part engine: CLAIM -> EVIDENCE -> WARRANT (explain WHY the evidence proves the claim).",
+      "Address the strongest counterargument honestly—cherry-picking destroys credibility.",
+      "State boundary conditions (when does your claim hold, and when does it break down?).",
+      "Example: 'Although hardware MFA costs more upfront, reduced incident-response hours offset licensing within 12 months.'",
     ],
   });
 
   addCard(s, {
-    x: 4.78,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.amber,
-    title: "Critical Analysis vs. Summary",
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, accent: COLORS.amber,
+    title: "Critical Analysis vs. Plain Summary",
     body: [
-      "Summary = WHAT the source said ('Vermeer found +14% output').",
-      "Critical Analysis = WHY it matters & its limits ('Yet a 22% mentoring drop suggests hidden long-term costs').",
-      "Always ask 'So what?' and 'What's missing?'",
-    ],
-  });
-
-  addCard(s, {
-    x: 8.86,
-    y: 1.72,
-    w: 3.78,
-    h: 4.85,
-    accent: COLORS.academic,
-    title: "Data Presentation",
-    body: [
-      "Tables for exact numbers; graphs for trends & comparisons.",
-      "Every table/figure needs a number, descriptive caption, units, and labeled axes.",
-      "Always interpret the key takeaway in the body text—never just write 'See graph below.'",
+      "SUMMARY (describes WHAT):\n'Kowalski (2024) ran a phishing test on 15 students and 60% clicked.'",
+      "CRITICAL ANALYSIS (evaluates HOW WELL & SO WHAT):\n'Although Kowalski (2024) reports a 60% click rate, the small sample of 15 first-year students limits generalizability to experienced IT engineers.'",
+      "Ask 3 questions after every source:\n1. How reliable is the method/sample?\n2. What trade-offs or biases exist?\n3. What does this imply for practice?",
     ],
   });
 
   s.addNotes(
-    `[SPEAKER: Wout | TIME: 2:00]\n` +
-      `- Canvas terms covered: Argument Development, Critical Analysis vs. Summary, Data Presentation (Tables and Graphs).\n` +
-      `- Highlight the Summary vs. Critical Analysis card: summarizing gets you a 10/20; evaluating methodology, trade-offs, and implications gets you 16+/20.\n` +
-      `- Data presentation pet peeve of every IT lecturer: pasting an unlabeled screenshot from Grafana or Excel without referencing 'Figure 2' in the text.\n` +
-      `- HANDOFF: "To wrap up the Academic section, Ylias is covering Conclusions and everyone's favorite—APA 7th Referencing."`
+    `[SPEAKER: Wout | TIME: 1:00–1:03 (3:00)]\n` +
+      `- Canvas terms: Argument Development, Critical Analysis vs. Summary.\n` +
+      `- Read both Kowalski sentences side by side and ask: "Why does the second one earn way higher marks?" Because the student is THINKING, not copy-summarizing!\n` +
+      `- Connect to Round 2 Task C: when you get a study with both a +14% gain and a -22% drop, critical analysis means balancing BOTH.\n` +
+      `- HANDOFF: "Ylias covers Data Presentation and how to stick the landing in your Conclusion."`
   );
 }
 
 // ============================================================================
-// SLIDE 14 — ACADEMIC: CONCLUSION & APA 7TH REFERENCING (YLIAS · 2.0 min)
-// Terms: Conclusion & Implications, Proper APA Referencing Styles (in text & bibliography)
+// SLIDE 20 — ACADEMIC: DATA PRESENTATION & CONCLUSION (YLIAS · 1:03–1:06 · 3.0 min)
+// Terms: Data Presentation (Tables and Graphs), Conclusion & Implications
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 2 · Academic Writing",
-    title: "Conclusions, Implications & APA 7th Referencing",
+    section: "Act 2 · Academic Writing (Terms 13–14 / 15)",
+    title: "Presenting Data Clearly & Writing Strong Conclusions",
     speaker: "YLIAS",
     accent: COLORS.academic,
-    slideNum: 14,
+    slideNum: 20,
+    timeTag: "1:03 – 1:06",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 4.5,
-    h: 4.85,
-    accent: COLORS.academic,
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, accent: COLORS.academic,
+    title: "Data Presentation (Tables & Graphs)",
+    body: [
+      "Use TABLES for exact numbers & benchmarks; GRAPHS for trends & comparisons.",
+      "Every visual MUST have: Number (Table 1 / Figure 2), descriptive caption, labeled axes, and units (ms, %, GB).",
+      "NEVER drop an unlabeled screenshot with 'See graph below.'",
+      "Always interpret the key takeaway in the body text: 'As shown in Figure 2, p95 latency fell 38% after enabling edge caching.'",
+    ],
+  });
+
+  addCard(s, {
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, accent: COLORS.academic,
     title: "Conclusion & Implications",
     body: [
-      "Synthesize how your evidence answers the research question—don't copy-paste the intro.",
-      "State practical implications (what should engineers/orgs change?).",
-      "Note study limitations & propose future research.",
-      "Never introduce brand-new evidence in the conclusion.",
+      "1. Synthesize how your findings answer the original Research Question (don't copy-paste the intro!).",
+      "2. State PRACTICAL IMPLICATIONS: what should engineers, schools, or companies actually change?",
+      "3. Acknowledge LIMITATIONS honestly (sample size, lab constraints).",
+      "4. Suggest FUTURE RESEARCH directions.",
+      "Hard rule: NEVER introduce brand-new statistics or fresh uncited claims in the conclusion.",
     ],
   });
 
-  // APA 7th Box
-  s.addShape(pptx.ShapeType.roundRect, {
-    x: 5.5,
-    y: 1.72,
-    w: 7.13,
-    h: 4.85,
-    fill: { color: COLORS.white },
-    line: { color: COLORS.academic, width: 1.2 },
-    rectRadius: 0.14,
-  });
-  s.addText("APA 7th Edition — Quick Syntax Guide", {
-    x: 5.8,
-    y: 1.95,
-    w: 6.5,
-    h: 0.4,
-    fontFace: FONT_HEAD,
-    fontSize: 16.5,
-    bold: true,
-    color: COLORS.academic,
-  });
-
-  s.addText("1. In-Text Citations (Surname + Year only — never first names!)", {
-    x: 5.8,
-    y: 2.48,
-    w: 6.5,
-    h: 0.3,
-    fontFace: FONT_BODY,
-    fontSize: 12.5,
-    bold: true,
-    color: COLORS.slateDark,
-  });
-  s.addShape(pptx.ShapeType.roundRect, {
-    x: 5.8,
-    y: 2.84,
-    w: 6.53,
-    h: 1.15,
-    fill: { color: COLORS.academicSoft },
-    line: { color: "99F6E4", width: 1 },
-    rectRadius: 0.1,
-  });
-  s.addText(
-    "Parenthetical:  ...output rose by 14% (Vermeer, 2024).\n" +
-      "Narrative:       Vermeer (2024) reported a 14% rise...\n" +
-      "Two authors:   (Janssens & Vermeulen, 2024)   |   3+: (Patel et al., 2023)",
-    {
-      x: 6.0,
-      y: 2.94,
-      w: 6.15,
-      h: 0.98,
-      fontFace: "Consolas",
-      fontSize: 11.2,
-      color: "134E4A",
-    }
-  );
-
-  s.addText("2. Reference List / Bibliography (Alphabetical, Hanging Indent)", {
-    x: 5.8,
-    y: 4.2,
-    w: 6.5,
-    h: 0.3,
-    fontFace: FONT_BODY,
-    fontSize: 12.5,
-    bold: true,
-    color: COLORS.slateDark,
-  });
-  s.addShape(pptx.ShapeType.roundRect, {
-    x: 5.8,
-    y: 4.56,
-    w: 6.53,
-    h: 1.12,
-    fill: { color: "F8FAFC" },
-    line: { color: COLORS.border, width: 1 },
-    rectRadius: 0.1,
-  });
-  s.addText(
-    "Vermeer, S. (2024). Hybrid engineering workflows and team mentoring.\n" +
-      "    Journal of Applied IT, 12(3), 45–61. https://doi.org/10.xxxx/jait.2024",
-    {
-      x: 6.0,
-      y: 4.68,
-      w: 6.15,
-      h: 0.9,
-      fontFace: "Consolas",
-      fontSize: 11,
-      color: COLORS.slateDark,
-    }
-  );
-
-  s.addText("Golden Rule: Every in-text citation MUST match 1-to-1 with an entry in your References list.", {
-    x: 5.8,
-    y: 5.86,
-    w: 6.53,
-    h: 0.45,
-    fontFace: FONT_BODY,
-    fontSize: 11.5,
-    bold: true,
-    color: COLORS.amber,
-  });
-
   s.addNotes(
-    `[SPEAKER: Ylias | TIME: 2:00]\n` +
-      `- Canvas terms covered: Conclusion & Implications, Proper APA Referencing Styles (in-text & bibliography).\n` +
-      `- Walk through the 3 most common APA 7th mistakes: (1) putting first names in-text like '(Sarah Vermeer, 2024)' -> WRONG; (2) using 'and' instead of '&' inside parentheses; (3) pasting raw URLs in-text.\n` +
-      `- Point out that our live challenge has an APA writing check—so remember '(Vermeer, 2024)' or 'Vermeer (2024)'!\n` +
-      `- HANDOFF: "Enough talking from us—Wout is launching the interactive class challenge!"`
+    `[SPEAKER: Ylias | TIME: 1:03–1:06 (3:00)]\n` +
+      `- Canvas terms: Data Presentation (Tables and Graphs), Conclusion & Implications.\n` +
+      `- Joke every IT student relates to: pasting a dark-mode Grafana screenshot with unreadable 6px axes and writing 'See below'—instant grade killer!\n` +
+      `- Highlight the 4-step conclusion recipe: Answer RQ -> Practical Implications -> Limitations -> Future Work.\n` +
+      `- HANDOFF: "Last theory stop before Round 2—Wout takes us through the APA 7th Masterclass."`
   );
 }
 
 // ============================================================================
-// SLIDE 15 — PART 3: INTERACTIVE CLASS CHALLENGE (WOUT · 1 min + 8 min live)
+// SLIDE 21 — ACADEMIC: APA 7TH MASTERCLASS (WOUT · 1:06–1:09 · 3.0 min)
+// Term: Proper APA Referencing Styles (in text & in bibliography)
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Part 3 · Interactive Activity",
-    title: "Your Turn: Live Writing Challenge (100 Points)",
+    section: "Act 2 · Academic Writing (Term 15 / 15)",
+    title: "APA 7th Masterclass: In-Text & Reference List",
     speaker: "WOUT",
-    accent: COLORS.amber,
-    slideNum: 15,
+    accent: COLORS.academic,
+    slideNum: 21,
+    timeTag: "1:06 – 1:09",
   });
 
-  // Left instructions
+  // Left: In-Text
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 0.7, y: 1.68, w: 5.75, h: 4.9, fill: { color: COLORS.white }, line: { color: COLORS.academic, width: 1.2 }, rectRadius: 0.14,
+  });
+  s.addText("1. In-Text Citations (Author-Date)", {
+    x: 0.95, y: 1.9, w: 5.2, h: 0.38, fontFace: FONT_HEAD, fontSize: 16, bold: true, color: COLORS.academic,
+  });
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 0.95, y: 2.38, w: 5.25, h: 1.65, fill: { color: COLORS.academicSoft }, line: { color: "99F6E4", width: 1 }, rectRadius: 0.1,
+  });
+  s.addText(
+    "Parenthetical: ...output rose 14% (Vermeer, 2024).\n" +
+      "Narrative:     Vermeer (2024) reported a 14% rise.\n" +
+      "2 authors:     (Janssens & Vermeulen, 2024)\n" +
+      "3+ authors:    (Patel et al., 2023)\n" +
+      "Direct quote:  (Vermeer, 2024, p. 48)",
+    { x: 1.12, y: 2.48, w: 4.95, h: 1.48, fontFace: "Consolas", fontSize: 11.2, color: "134E4A" }
+  );
+  s.addText(
+    "Common Traps to Avoid:\n• Never put first names: (Sarah Vermeer, 2024) ❌\n• Use '&' inside parentheses, 'and' in prose\n• Never paste raw URLs inside parentheses ❌",
+    { x: 0.95, y: 4.25, w: 5.25, h: 2.0, fontFace: FONT_BODY, fontSize: 12.2, color: COLORS.slateMid }
+  );
+
+  // Right: Reference List Entry Anatomy
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 6.85, y: 1.68, w: 5.78, h: 4.9, fill: { color: COLORS.white }, line: { color: COLORS.academic, width: 1.2 }, rectRadius: 0.14,
+  });
+  s.addText("2. Reference List Entry (Journal Article)", {
+    x: 7.1, y: 1.9, w: 5.3, h: 0.38, fontFace: FONT_HEAD, fontSize: 16, bold: true, color: COLORS.academic,
+  });
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 7.1, y: 2.38, w: 5.28, h: 1.45, fill: { color: "F8FAFC" }, line: { color: COLORS.border, width: 1 }, rectRadius: 0.1,
+  });
+  s.addText(
+    "Vermeer, S. (2024). Hybrid engineering workflows\n" +
+      "    and team mentoring. Journal of Applied IT,\n" +
+      "    12(3), 45–61. https://doi.org/10.xxxx/jait",
+    { x: 7.28, y: 2.5, w: 4.95, h: 1.25, fontFace: "Consolas", fontSize: 11.2, color: COLORS.slateDark }
+  );
+  s.addText(
+    "4 Rules to Nail Task D in Round 2:\n• Author: Surname, Initial. (e.g., Janssens, P.)\n• Year: (2024).\n• Article title: SENTENCE CASE + period (capitalize 1st word & proper nouns only!)\n• Journal Name, Vol(Issue), pages. https://doi.org/...\n• Golden rule: 1-to-1 match between in-text & References.",
+    { x: 7.1, y: 4.02, w: 5.28, h: 2.4, fontFace: FONT_BODY, fontSize: 12, color: COLORS.slateMid }
+  );
+
+  s.addNotes(
+    `[SPEAKER: Wout | TIME: 1:06–1:09 (3:00)]\n` +
+      `- Canvas term: Proper APA Referencing Styles (in-text & bibliography).\n` +
+      `- Explicitly walk through the 4 parts of the Reference List entry on the right—because Round 2 Task D asks students to assemble one from raw metadata!\n` +
+      `- Emphasize SENTENCE CASE for article titles (e.g., 'Zero-trust adoption in European hospitals.'—only 'Zero-trust' and 'European' capitalized).\n` +
+      `- HANDOFF: "All 30 Canvas terms covered! Time for Workshop Round 2—let's see who tops the leaderboard!"`
+  );
+}
+
+// ============================================================================
+// SLIDE 22 — WORKSHOP ROUND 2: ACADEMIC LAB + DEBRIEF (JOINT · 1:09–1:24 · 15.0 min)
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Workshop Round 2 · Live Website Activity",
+    title: "Round 2: Academic & APA 7th Challenge (50 Points)",
+    speaker: "YLIAS & WOUT",
+    accent: COLORS.academic,
+    slideNum: 22,
+    timeTag: "1:09 – 1:24 (10m Lab + 5m Debrief)",
+  });
+
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 6.6,
-    h: 4.88,
-    accent: COLORS.amber,
-    title: "How the Challenge Works (~8 Minutes)",
+    x: 0.7, y: 1.68, w: 6.65, h: 4.9, accent: COLORS.academic,
+    title: "Your Mission — Round 2 (~10 Minutes)",
     body: [
-      "Step 1: Open the workshop link (or scan the QR code on the live dashboard).",
-      "Step 2: Enter your name or nickname + Session Code: CLASS1.",
-      "Part 1 (30 pts): 6 Formal Writing scenario questions.",
-      "Part 2 (30 pts): 6 Academic Writing & APA questions.",
-      "Part 3 (40 pts): Fix a terrible email + upgrade a casual paragraph with APA 7th (instant auto-scoring!).",
-      "Hit Submit to push your score to our live class dashboard!",
+      "1. Reopen your workshop tab (or scan the QR code -> Session: CLASS1).",
+      "2. Click the 'Round 2 · Academic (50 pts)' tab.",
+      "3. Complete Section 2A: 8 Academic & APA Scenarios (24 pts).",
+      "4. Complete Section 2B: Task C Academic Paragraph + In-Text APA (16 pts) + Task D Build an APA 7th Reference Entry (10 pts).",
+      "5. Hit 'Submit Round 2 · Academic (50 pts)' — your Round 1 & Round 2 scores combine automatically out of 100!",
     ],
   });
 
-  // Right QR / URL placeholder card
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 7.65,
-    y: 1.72,
-    w: 4.98,
-    h: 4.88,
-    fill: { color: COLORS.slateDark },
-    line: { color: COLORS.slateDark, width: 1 },
-    rectRadius: 0.16,
+    x: 7.68, y: 1.68, w: 4.95, h: 4.9, fill: { color: COLORS.slateDark }, line: { color: COLORS.slateDark, width: 1 }, rectRadius: 0.16,
   });
-  s.addText("JOIN THE LIVE WORKSHOP", {
-    x: 7.95,
-    y: 2.02,
-    w: 4.38,
-    h: 0.35,
-    align: "center",
-    fontFace: FONT_BODY,
-    fontSize: 11.5,
-    bold: true,
-    color: "FCD34D",
-    charSpacing: 1.5,
+  s.addText("ROUND 2 · ACADEMIC & APA", {
+    x: 7.95, y: 1.98, w: 4.4, h: 0.35, align: "center", fontFace: FONT_BODY, fontSize: 11.5, bold: true, color: "5EEAD4", charSpacing: 1.5,
   });
-  const qrDataUrl = await QRCode.toDataURL(
-    "https://formal-academic-writing.vercel.app/?session=CLASS1",
-    { width: 480, margin: 1, color: { dark: "#0F172A", light: "#FFFFFF" } }
-  );
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 8.84,
-    y: 2.5,
-    w: 2.6,
-    h: 2.6,
-    fill: { color: COLORS.white },
-    line: { color: COLORS.white, width: 1 },
-    rectRadius: 0.14,
+    x: 8.86, y: 2.48, w: 2.6, h: 2.6, fill: { color: COLORS.white }, line: { color: COLORS.white, width: 1 }, rectRadius: 0.14,
   });
-  s.addImage({
-    data: qrDataUrl,
-    x: 8.99,
-    y: 2.65,
-    w: 2.3,
-    h: 2.3,
-  });
+  s.addImage({ data: qrDataUrl, x: 9.01, y: 2.63, w: 2.3, h: 2.3 });
   s.addText("Session Code: CLASS1", {
-    x: 7.95,
-    y: 5.3,
-    w: 4.38,
-    h: 0.4,
-    align: "center",
-    fontFace: "Consolas",
-    fontSize: 17,
-    bold: true,
-    color: COLORS.white,
+    x: 7.95, y: 5.26, w: 4.4, h: 0.38, align: "center", fontFace: "Consolas", fontSize: 16.5, bold: true, color: COLORS.white,
   });
   s.addText("formal-academic-writing.vercel.app", {
-    x: 7.95,
-    y: 5.82,
-    w: 4.38,
-    h: 0.4,
-    align: "center",
-    fontFace: "Consolas",
-    fontSize: 12,
-    bold: true,
-    color: "93C5FD",
+    x: 7.95, y: 5.76, w: 4.4, h: 0.36, align: "center", fontFace: "Consolas", fontSize: 11.8, bold: true, color: "93C5FD",
   });
 
   s.addNotes(
-    `[SPEAKER: Wout | TIME: 1:00 intro + 8:00 class activity]\n` +
-      `- Switch the projector window over to your deployed Vercel '/dashboard' page so everyone can scan the live auto-generated QR code immediately!\n` +
-      `- Tell classmates: "You can use your real first name or a fun nickname. We can also toggle 'Hide Names' on the projector during debrief."\n` +
-      `- While the class completes the challenge (~8 mins), Ylias and Wout walk around to help anyone stuck, while watching submissions tick up live on /dashboard.\n` +
-      `- HANDOFF: Once most submissions are in, bring everyone back together for Slide 16 + the Live Dashboard debrief.`
+    `[SPEAKERS: Ylias & Wout | TIME: 1:09–1:24 (15:00 total: 10m lab + 5m live debrief)]\n` +
+      `- Switch projector back to https://formal-academic-writing.vercel.app/dashboard and start the '10m Lab' timer!\n` +
+      `- Walk around helping students with APA sentence-case or balancing the Vermeer (2024) trade-off.\n` +
+      `- AT MINUTE 1:19 (5-MIN ROUND 2 DEBRIEF ON /dashboard):\n` +
+      `  * WOUT: Check Q9–Q16 heatmap—unpack Patchwriting (Q12) and Critical Analysis (Q14) if accuracy dipped.\n` +
+      `  * YLIAS: Switch 'Writing Lab Spotlight' to 'Round 2 · Academic' (with Hide Names on) and showcase 1 strong Academic Paragraph + 1 spotless APA Reference Entry!`
   );
 }
 
 // ============================================================================
-// SLIDE 16 — LIVE DEBRIEF & KEY TAKEAWAYS (YLIAS & WOUT · 3.0 min)
+// SLIDE 23 — FINAL LEADERBOARD & CLASS DEBRIEF (JOINT · 1:24–1:27 · 3.0 min)
 // ============================================================================
 {
   const s = pptx.addSlide();
   addHeader(s, {
-    section: "Debrief & Wrap-Up",
-    title: "Live Class Results & 4 Rules to Remember",
+    section: "Live Results Review",
+    title: "Class Dashboard Debrief: Formal vs. Academic Insights",
     speaker: "YLIAS & WOUT",
     accent: COLORS.slateDark,
-    slideNum: 16,
+    slideNum: 23,
+    timeTag: "1:24 – 1:27",
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 1.72,
-    w: 5.78,
-    h: 2.28,
-    accent: COLORS.formal,
-    title: "1. Respect the Reader's Time (Formal)",
-    body: "Specific subject line, purpose in sentence #1, clean paragraph spacing, and an unmistakable call to action.",
+    x: 0.7, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.formal,
+    title: "1. Compare the Tracks",
+    body: [
+      "Look at Formal Avg % vs. Academic Avg % on /dashboard.",
+      "Which felt more intuitive to our class?",
+      "Where did students drop the most rubric points (contractions? APA sentence-case?)?",
+    ],
   });
 
   addCard(s, {
-    x: 6.85,
-    y: 1.72,
-    w: 5.78,
-    h: 2.28,
-    accent: COLORS.formal,
-    title: "2. Stay Courteous & Tactful (Formal)",
-    body: "Expand contractions, use polite modals, reply promptly with holding replies, and solve issues without blame.",
+    x: 4.78, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.amber,
+    title: "2. Top 3 Misconceptions",
+    body: [
+      "Review the 'Top Discussion Topics' box on /dashboard.",
+      "Walk through why the wrong distractors look tempting.",
+      "Give anyone who wants to revise & resubmit a final shoutout!",
+    ],
   });
 
   addCard(s, {
-    x: 0.7,
-    y: 4.28,
-    w: 5.78,
-    h: 2.28,
-    accent: COLORS.academic,
-    title: "3. Analyze, Don't Just Summarize (Academic)",
-    body: "Pair a debatable thesis with synthesized evidence, balanced trade-offs, cautious hedging, and clear transitions.",
-  });
-
-  addCard(s, {
-    x: 6.85,
-    y: 4.28,
-    w: 5.78,
-    h: 2.28,
-    accent: COLORS.academic,
-    title: "4. Cite Every Borrowed Idea (APA 7th)",
-    body: "Paraphrase in your own syntax (no patchwriting), cite as (Surname, Year), and match every citation in References.",
+    x: 8.86, y: 1.68, w: 3.78, h: 4.9, accent: COLORS.green,
+    title: "3. Leaderboard Shoutout",
+    body: [
+      "Celebrate top scorers across the full 100-point challenge!",
+      "Highlight the biggest score jump between Round 1 and Round 2.",
+      "Remind everyone: the goal is building habits before exams & internships.",
+    ],
   });
 
   s.addNotes(
-    `[SPEAKERS: Ylias & Wout | TIME: 3:00 together]\n` +
-      `- FIRST: Show '/dashboard' on the projector! (Toggle 'Hide Names' if preferred.)\n` +
-      `- YLIAS reviews the 'Top Discussion Topics (Lowest Accuracy)' box and highlights 1–2 tricky quiz questions + the class Formal vs. Academic averages.\n` +
-      `- WOUT opens the 'Writing Lab Spotlight' on /dashboard and walks through 1 strong anonymous Email Makeover + 1 strong Academic Paragraph so the class sees real peer examples.\n` +
-      `- TOGETHER: Return to Slide 16 to recap the 4 golden rules, remind everyone they can bookmark '/reference' for all 30 Canvas terminologies before exams, and ask for questions!`
+    `[SPEAKERS: Ylias & Wout | TIME: 1:24–1:27 (3:00)]\n` +
+      `- Spend most of these 3 minutes LIVE on /dashboard (only use this slide as a visual anchor/prompt if needed).\n` +
+      `- Ylias compares Formal vs Academic class averages; Wout announces the top 3 on the leaderboard (only un-hide names if the class wants the reveal!).`
+  );
+}
+
+// ============================================================================
+// SLIDE 24 — 4 GOLDEN RULES, 30-TERM GUIDE & Q&A (JOINT · 1:27–1:30 · 3.0 min)
+// ============================================================================
+{
+  const s = pptx.addSlide();
+  addHeader(s, {
+    section: "Wrap-Up & Q&A",
+    title: "4 Rules to Remember + Bookmark Your 30-Term Guide",
+    speaker: "YLIAS & WOUT",
+    accent: COLORS.slateDark,
+    slideNum: 24,
+    timeTag: "1:27 – 1:30",
+  });
+
+  addCard(s, {
+    x: 0.7, y: 1.68, w: 4.15, h: 2.3, accent: COLORS.formal,
+    title: "1. Respect Time (Formal)",
+    body: "Specific subject, purpose in line #1, clean paragraph breaks, unmistakable Call to Action.",
+  });
+  addCard(s, {
+    x: 5.05, y: 1.68, w: 4.15, h: 2.3, accent: COLORS.formal,
+    title: "2. Stay Courteous & Tactful",
+    body: "Expand contractions, use polite modals, send holding replies, solve conflicts blame-free.",
+  });
+  addCard(s, {
+    x: 0.7, y: 4.25, w: 4.15, h: 2.3, accent: COLORS.academic,
+    title: "3. Analyze, Don't Summarize",
+    body: "Arguable thesis, synthesized literature, balanced trade-offs, cautious hedging, smooth transitions.",
+  });
+  addCard(s, {
+    x: 5.05, y: 4.25, w: 4.15, h: 2.3, accent: COLORS.academic,
+    title: "4. Cite Every Borrowed Idea",
+    body: "Paraphrase in your own syntax (no patchwriting), (Surname, Year) in-text, 1-to-1 APA References.",
+  });
+
+  // Right QR card for /reference cheat sheet
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 9.48, y: 1.68, w: 3.15, h: 4.87, fill: { color: COLORS.slateDark }, line: { color: COLORS.slateDark, width: 1 }, rectRadius: 0.16,
+  });
+  s.addText("30-TERM STUDY GUIDE", {
+    x: 9.65, y: 1.95, w: 2.8, h: 0.35, align: "center", fontFace: FONT_BODY, fontSize: 10.5, bold: true, color: "A5B4FC", charSpacing: 1.3,
+  });
+  s.addShape(pptx.ShapeType.roundRect, {
+    x: 9.95, y: 2.45, w: 2.2, h: 2.2, fill: { color: COLORS.white }, line: { color: COLORS.white, width: 1 }, rectRadius: 0.12,
+  });
+  s.addImage({ data: refQrDataUrl, x: 10.07, y: 2.57, w: 1.96, h: 1.96 });
+  s.addText("Scan to bookmark all\n30 Canvas terms with\nWeak vs. Strong examples", {
+    x: 9.65, y: 4.82, w: 2.8, h: 0.9, align: "center", fontFace: FONT_BODY, fontSize: 11, color: "CBD5E1",
+  });
+  s.addText("/reference", {
+    x: 9.65, y: 5.9, w: 2.8, h: 0.35, align: "center", fontFace: "Consolas", fontSize: 12, bold: true, color: "5EEAD4",
+  });
+
+  s.addNotes(
+    `[SPEAKERS: Ylias & Wout | TIME: 1:27–1:30 (3:00)]\n` +
+      `- YLIAS recaps Rules 1 & 2 (Formal Writing).\n` +
+      `- WOUT recaps Rules 3 & 4 (Academic Writing) and points to the QR code for '/reference' so classmates can bookmark all 30 Canvas terms for exams.\n` +
+      `- TOGETHER: "Thank you for participating! Any questions on Formal Writing, APA 7th, or the workshop?"`
   );
 }
 
@@ -1510,4 +1415,4 @@ fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, "Formal-and-Academic-Writing-Ylias-Wout.pptx");
 
 await pptx.writeFile({ fileName: outFile });
-console.log(`Generated slide deck: ${outFile}`);
+console.log(`Generated 24-slide 90-minute deck: ${outFile}`);
