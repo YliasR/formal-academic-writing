@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --surface-muted: #f3f1ec;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --border-soft: #e2e0d8;
+  --formal: #3730a3;
+  --formal-soft: #eef2ff;
+  --academic: #0f766e;
+  --academic-soft: #f0fdfa;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+}
+
+.font-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
