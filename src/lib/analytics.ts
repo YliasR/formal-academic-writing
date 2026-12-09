@@ -33,6 +33,8 @@ function round1(n: number): number {
 export function buildDashboardSummary(
   sessionCode: string,
   storageMode: "redis" | "memory",
+  llmGraderEnabled: boolean,
+  llmModel: string,
   requiresPinToReset: boolean,
   submissions: GradedSubmission[]
 ): DashboardSummary {
@@ -226,6 +228,8 @@ export function buildDashboardSummary(
   return {
     sessionCode,
     storageMode,
+    llmGraderEnabled,
+    llmModel,
     requiresPinToReset,
     updatedAt: new Date().toISOString(),
     participantCount: count,

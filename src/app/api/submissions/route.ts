@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  gradeRound1WithLlm,
+  gradeRound2WithLlm,
+  isLlmGraderEnabled,
+} from "@/lib/llm-grader";
 import { gradeSubmission } from "@/lib/scorer";
 import {
   getSubmissionById,
@@ -26,7 +31,6 @@ export async function POST(req: NextRequest) {
       (body.studentId || "").trim().slice(0, 64) ||
       `stu-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
-    // Merge with any previously submitted round for this student so Round 1 + Round 2 combine seamlessly
     const existing = await getSubmissionById(sessionCode, studentId);
 
     const incomingQuiz =
@@ -64,6 +68,7 @@ export async function POST(req: NextRequest) {
           ? "both"
           : body.roundCompleted;
 
+    // 1. Always compute deterministic rubric scores first (instant & guaranteed baseline)
     const graded = gradeSubmission({
       studentId,
       studentName,
@@ -76,6 +81,51 @@ export async function POST(req: NextRequest) {
       academicParagraph,
       apaReference,
     });
+
+    // 2. If GEMINI_API_KEY is configured, upgrade ONLY the active round in 1 fast JSON call
+    //    (preserves prior Gemini scores from the other round to save free-tier quota!)
+    if (isLlmGraderEnabled()) {
+      const activeRound = body.roundCompleted || "both";
+
+      if (activeRound === "round1" || activeRound === "both") {
+        const r1 = await gradeRound1WithLlm({
+          emailSubject,
+          emailBody,
+          tactMessage,
+          fallbackEmail: graded.emailScore,
+          fallbackTact: graded.tactScore,
+        });
+        graded.emailScore = r1.emailScore;
+        graded.tactScore = r1.tactScore;
+      } else if (existing?.emailScore?.gradingEngine === "gemini") {
+        graded.emailScore = existing.emailScore;
+        graded.tactScore = existing.tactScore;
+      }
+
+      if (activeRound === "round2" || activeRound === "both") {
+        const r2 = await gradeRound2WithLlm({
+          academicParagraph,
+          apaReference,
+          fallbackAcademic: graded.academicScore,
+          fallbackApaRef: graded.apaRefScore,
+        });
+        graded.academicScore = r2.academicScore;
+        graded.apaRefScore = r2.apaRefScore;
+      } else if (existing?.academicScore?.gradingEngine === "gemini") {
+        graded.academicScore = existing.academicScore;
+        graded.apaRefScore = existing.apaRefScore;
+      }
+
+      graded.formalTotal =
+        graded.formalQuizScore +
+        graded.emailScore.totalPoints +
+        graded.tactScore.totalPoints;
+      graded.academicTotal =
+        graded.academicQuizScore +
+        graded.academicScore.totalPoints +
+        graded.apaRefScore.totalPoints;
+      graded.totalScore = graded.formalTotal + graded.academicTotal;
+    }
 
     await saveSubmission(sessionCode, graded);
 

@@ -35,11 +35,15 @@ export interface RubricCriterionResult {
   feedback: string;
 }
 
+export type GradingEngine = "gemini" | "rubric" | "rubric-fallback";
+
 export interface WritingTaskScore {
   taskId: WritingTaskId;
   totalPoints: number;
   maxPoints: number;
   wordCount: number;
+  gradingEngine?: GradingEngine;
+  coachNote?: string;
   criteria: RubricCriterionResult[];
 }
 
@@ -110,6 +114,8 @@ export interface CriterionStat {
 export interface DashboardSummary {
   sessionCode: string;
   storageMode: "redis" | "memory";
+  llmGraderEnabled: boolean;
+  llmModel: string;
   requiresPinToReset: boolean;
   updatedAt: string;
   participantCount: number;

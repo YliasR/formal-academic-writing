@@ -41,12 +41,25 @@ function RubricCard({
 }) {
   return (
     <div className="rounded-2xl border border-[var(--border-soft)] bg-white p-5 shadow-2xs">
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
+          {score.gradingEngine === "gemini" && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-800">
+              <Sparkles className="h-3 w-3" />
+              Gemini AI
+            </span>
+          )}
+        </div>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${badgeClass}`}>
           {score.totalPoints}/{score.maxPoints} pts
         </span>
       </div>
+      {score.coachNote && (
+        <p className="mb-3 rounded-xl border border-violet-200 bg-violet-50/60 px-3 py-2 text-xs leading-relaxed text-violet-950">
+          <strong>AI Coach:</strong> {score.coachNote}
+        </p>
+      )}
       <div className="space-y-2.5">
         {score.criteria.map((c) => (
           <div

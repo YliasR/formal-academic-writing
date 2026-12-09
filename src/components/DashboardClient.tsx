@@ -222,18 +222,32 @@ export function DashboardClient() {
               Live Classroom Dashboard
             </h1>
             {summary && (
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                  summary.storageMode === "redis"
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "bg-amber-50 text-amber-800"
-                }`}
-              >
-                <Database className="h-3.5 w-3.5" />
-                {summary.storageMode === "redis"
-                  ? "Upstash Redis · Live"
-                  : "Local Dev (In-Memory)"}
-              </span>
+              <>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+                    summary.storageMode === "redis"
+                      ? "bg-emerald-50 text-emerald-800"
+                      : "bg-amber-50 text-amber-800"
+                  }`}
+                >
+                  <Database className="h-3.5 w-3.5" />
+                  {summary.storageMode === "redis"
+                    ? "Upstash Redis · Live"
+                    : "Local Dev (In-Memory)"}
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+                    summary.llmGraderEnabled
+                      ? "bg-violet-50 text-violet-800"
+                      : "bg-slate-100 text-slate-600"
+                  }`}
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {summary.llmGraderEnabled
+                    ? `Gemini AI · ${summary.llmModel}`
+                    : "Rubric Auto-Scorer"}
+                </span>
+              </>
             )}
           </div>
           <p className="mt-1 text-sm text-slate-500">

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildDashboardSummary } from "@/lib/analytics";
+import { getLlmModelName, isLlmGraderEnabled } from "@/lib/llm-grader";
 import {
   getStorageMode,
   getSubmissions,
@@ -19,6 +20,8 @@ export async function GET(req: NextRequest) {
     const summary = buildDashboardSummary(
       sessionCode,
       getStorageMode(),
+      isLlmGraderEnabled(),
+      getLlmModelName(),
       Boolean(ADMIN_PIN),
       submissions
     );
