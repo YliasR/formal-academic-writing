@@ -32,7 +32,7 @@ By default, all 4 writing tasks use the built-in deterministic rubric auto-score
 
 To upgrade writing feedback with the **free Google AI Studio Gemini API**:
 1. Create a free API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
-2. Add `GEMINI_API_KEY` to your Vercel project environment variables (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash-lite` for high free-tier RPM) and redeploy.
+2. Add `GEMINI_API_KEY` to your Vercel project environment variables (and optionally `GEMINI_MODEL`, default `gemini-3.5-flash-lite` with automatic `gemini-3.6-flash` spillover on `429`) and redeploy.
 3. Each round uses **1 single JSON call** (both tasks bundled together), defends against student prompt injection, and **automatically falls back to the deterministic rubric engine** if a free-tier rate limit (`429`) or timeout occurs—so class submissions never fail.
 
 ---

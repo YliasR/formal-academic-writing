@@ -1,8 +1,8 @@
 import { GradingEngine, RubricCriterionResult, WritingTaskScore } from "./types";
 
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
-const DEFAULT_MODEL = (process.env.GEMINI_MODEL || "gemini-2.5-flash-lite").trim();
-const FALLBACK_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
+const FALLBACK_MODEL = "gemini-3.6-flash";
 
 export function isLlmGraderEnabled(): boolean {
   return Boolean(GEMINI_API_KEY);
@@ -168,7 +168,6 @@ async function callGeminiJson(
           },
         ],
         generationConfig: {
-          temperature: 0.15,
           responseMimeType: "application/json",
           maxOutputTokens: 1200,
         },
@@ -283,7 +282,11 @@ export async function gradeRound1WithLlm(params: {
   );
 
   let resp = await callGeminiJson(prompt, DEFAULT_MODEL);
-  if (!resp.ok && resp.status === 404 && DEFAULT_MODEL !== FALLBACK_MODEL) {
+  if (
+    !resp.ok &&
+    (resp.status === 404 || resp.status === 429) &&
+    DEFAULT_MODEL !== FALLBACK_MODEL
+  ) {
     resp = await callGeminiJson(prompt, FALLBACK_MODEL);
   }
 
@@ -324,7 +327,11 @@ export async function gradeRound2WithLlm(params: {
   );
 
   let resp = await callGeminiJson(prompt, DEFAULT_MODEL);
-  if (!resp.ok && resp.status === 404 && DEFAULT_MODEL !== FALLBACK_MODEL) {
+  if (
+    !resp.ok &&
+    (resp.status === 404 || resp.status === 429) &&
+    DEFAULT_MODEL !== FALLBACK_MODEL
+  ) {
     resp = await callGeminiJson(prompt, FALLBACK_MODEL);
   }
 
